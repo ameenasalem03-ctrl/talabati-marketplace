@@ -1,0 +1,26 @@
+{
+  "name": "talabati-smart-stores",
+  "version": "1.0.0",
+  "private": true,
+  "description": "سوق الأسر المنتجة - Talabati Smart Stores",
+  "scripts": {
+    "postinstall": "prisma generate",
+    "dev": "node server.js",
+    "start": "node server.js",
+    "db:generate": "prisma generate",
+    "db:push": "prisma db push",
+    "db:seed": "node prisma/seed.js",
+    "db:studio": "prisma studio"
+  },
+  "prisma": {
+    "schema": "prisma/schema.prisma"
+  },
+  "dependencies": {
+    "@prisma/client": "^5.22.0",
+    "dotenv": "^16.4.5",
+    "express": "^4.21.2"
+  },
+  "devDependencies": {
+    "prisma": "^5.22.0"
+  }
+}

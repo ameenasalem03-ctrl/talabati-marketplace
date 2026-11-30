@@ -1,0 +1,185 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+// ملاحظة: SQLite في Prisma لا يدعم enum، لذا القيم المحصورة مخزّنة كـ String.
+// القيم المسموحة مفروضة في طبقة التطبيق (server.js):
+//   role:             admin | vendor | buyer
+//   Store.status:     active | suspended
+//   subscriptionPlan: free | bronze | silver | gold
+//   Order.status:     pending | preparing | shipped | delivered | cancelled
+//   Feedback.audience: vendor | buyer
+//   RefundRequest.status: pending | approved | rejected
+// عند الانتقال إلى PostgreSQL يمكن استبدالها بـ enum حقيقية.
+
+model User {
+  id             Int             @id @default(autoincrement())
+  name           String
+  email          String          @unique
+  passwordHash   String?
+  role           String          @default("buyer")
+  vendorEnabled  Boolean         @default(false)
+  createdAt      DateTime        @default(now())
+  stores         Store[]         @relation("VendorStores")
+  orders         Order[]         @relation("BuyerOrders")
+  feedback       Feedback[]
+  refundRequests RefundRequest[]
+  follows        Follow[]
+}
+
+model Feedback {
+  id         Int       @id @default(autoincrement())
+  rating     Int
+  audience   String
+  comment    String?
+  suggestion String?
+  userId     Int?
+  user       User?     @relation(fields: [userId], references: [id], onDelete: SetNull)
+  readAt     DateTime?
+  createdAt  DateTime  @default(now())
+
+  @@index([readAt])
+  @@index([createdAt])
+}
+
+model VisitorEvent {
+  id         Int      @id @default(autoincrement())
+  visitorKey String
+  path       String
+  createdAt  DateTime @default(now())
+
+  @@index([visitorKey])
+  @@index([createdAt])
+}
+
+model Store {
+  id                 Int       @id @default(autoincrement())
+  name               String
+  description        String?
+  logoUrl            String?
+  welcomeText        String?
+  themeColor         String    @default("#54733b")
+  accentColor        String    @default("#dfeedd")
+  layoutOrder        String    @default("hero,products")
+  status             String    @default("active")
+  subscriptionPlan   String    @default("free")
+  subscriptionEndsAt DateTime?
+  vendorId           Int
+  vendor             User      @relation("VendorStores", fields: [vendorId], references: [id], onDelete: Cascade)
+  products           Product[]
+  follows            Follow[]
+  createdAt          DateTime  @default(now())
+
+  @@index([vendorId])
+  @@index([status])
+}
+
+model Product {
+  id          Int         @id @default(autoincrement())
+  name        String
+  price       Float
+  stock       Int         @default(0)
+  imageUrl    String?
+  description String?
+  storeId     Int
+  store       Store       @relation(fields: [storeId], references: [id], onDelete: Cascade)
+  orderItems  OrderItem[]
+  createdAt   DateTime    @default(now())
+
+  @@index([storeId])
+}
+
+model Order {
+  id              Int         @id @default(autoincrement())
+  total           Float
+  status          String      @default("pending")
+  paymentMethod   String      @default("cod") // cod = الدفع عند الاستلام | benefitpay = تحويل بنفت
+  paymentReference String?    // رقم مرجع تحويل بنفت الذي يُدخله المشتري لطلبات التحويل
+  paymentStatus   String      @default("pending") // pending | paid | rejected
+  customerName    String?
+  customerPhone   String?
+  deliveryAddress String?
+  buyerId         Int
+  buyer           User        @relation("BuyerOrders", fields: [buyerId], references: [id])
+  items           OrderItem[]
+  createdAt       DateTime    @default(now())
+
+  @@index([buyerId])
+  @@index([createdAt])
+}
+
+model OrderItem {
+  id        Int     @id @default(autoincrement())
+  quantity  Int
+  price     Float
+  orderId   Int
+  productId Int
+  order     Order   @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  product   Product @relation(fields: [productId], references: [id])
+
+  @@index([orderId])
+  @@index([productId])
+}
+
+// سجلّ مدفوعات اشتراكات البائعين عبر بنفت (BenefitPay) اليدوي.
+// البائع يدفع لرقم بنفت الخاص بالمنصّة ثم يُدخل رقم مرجع العملية، وتبقى الحالة pending
+// حتى يؤكّدها المدير يدويًا فتُفعَّل الباقة.
+model Payment {
+  id           Int       @id @default(autoincrement())
+  storeId      Int
+  userId       Int
+  plan         String
+  months       Int
+  amount       Int // بالفلس (1000 فلس = 1 دينار بحريني)
+  currency     String    @default("bhd")
+  method       String    @default("benefitpay")
+  reference    String // رقم مرجع عملية بنفت الذي يُدخله البائع
+  senderName   String?
+  status       String    @default("pending") // pending | approved | rejected
+  reviewedById Int?
+  reviewedAt   DateTime?
+  createdAt    DateTime  @default(now())
+
+  @@index([storeId])
+  @@index([status])
+}
+
+// إعدادات عامة بصيغة مفتاح/قيمة — تُستخدم لتخزين رقم بنفت الخاص بالمنصّة وصورة QR
+model Setting {
+  key       String   @id
+  value     String
+  updatedAt DateTime @updatedAt
+}
+
+model RefundRequest {
+  id             Int      @id @default(autoincrement())
+  userId         Int
+  benefitPhone   String
+  feedbackReason String?
+  status         String   @default("pending")
+  createdAt      DateTime @default(now())
+  user           User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@index([status])
+  @@index([createdAt])
+}
+
+// علاقة المتابعة بين الزبون والمتجر (Follow). الزبون يتابع متجرًا ليصار له بالإشعارات/العروض.
+model Follow {
+  id        Int      @id @default(autoincrement())
+  userId    Int
+  storeId   Int
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  store     Store    @relation(fields: [storeId], references: [id], onDelete: Cascade)
+  createdAt DateTime @default(now())
+
+  @@unique([userId, storeId])
+  @@index([storeId])
+  @@index([userId])
+}
