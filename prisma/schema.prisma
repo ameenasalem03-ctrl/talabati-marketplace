@@ -7,29 +7,24 @@ datasource db {
   url      = env("DATABASE_URL")
 }
 
-// ملاحظة: SQLite في Prisma لا يدعم enum، لذا القيم المحصورة مخزّنة كـ String.
-// القيم المسموحة مفروضة في طبقة التطبيق (server.js):
-//   role:             admin | vendor | buyer
-//   Store.status:     active | suspended
-//   subscriptionPlan: free | bronze | silver | gold
-//   Order.status:     pending | preparing | shipped | delivered | cancelled
-//   Feedback.audience: vendor | buyer
-//   RefundRequest.status: pending | approved | rejected
-// عند الانتقال إلى PostgreSQL يمكن استبدالها بـ enum حقيقية.
-
+// ملاحظة: القيم المحصورة مخزّنة كـ String وتُفرض في طبقة التطبيق.
 model User {
-  id             Int             @id @default(autoincrement())
-  name           String
-  email          String          @unique
-  passwordHash   String?
-  role           String          @default("buyer")
-  vendorEnabled  Boolean         @default(false)
-  createdAt      DateTime        @default(now())
-  stores         Store[]         @relation("VendorStores")
-  orders         Order[]         @relation("BuyerOrders")
-  feedback       Feedback[]
-  refundRequests RefundRequest[]
-  follows        Follow[]
+  id                  Int             @id @default(autoincrement())
+  name                String
+  email               String          @unique
+  passwordHash        String?
+  role                String          @default("buyer")
+  vendorEnabled       Boolean         @default(false)
+  isSubscribed        Boolean         @default(false)
+  subscriptionEndDate DateTime?
+  paymentReceiptUrl   String?
+  contactPhone        String?
+  createdAt           DateTime        @default(now())
+  stores              Store[]         @relation("VendorStores")
+  orders              Order[]         @relation("BuyerOrders")
+  feedback            Feedback[]
+  refundRequests      RefundRequest[]
+  follows             Follow[]
 }
 
 model Feedback {
@@ -95,19 +90,19 @@ model Product {
 }
 
 model Order {
-  id              Int         @id @default(autoincrement())
-  total           Float
-  status          String      @default("pending")
-  paymentMethod   String      @default("cod") // cod = الدفع عند الاستلام | benefitpay = تحويل بنفت
-  paymentReference String?    // رقم مرجع تحويل بنفت الذي يُدخله المشتري لطلبات التحويل
-  paymentStatus   String      @default("pending") // pending | paid | rejected
-  customerName    String?
-  customerPhone   String?
-  deliveryAddress String?
-  buyerId         Int
-  buyer           User        @relation("BuyerOrders", fields: [buyerId], references: [id])
-  items           OrderItem[]
-  createdAt       DateTime    @default(now())
+  id               Int         @id @default(autoincrement())
+  total            Float
+  status           String      @default("pending")
+  paymentMethod    String      @default("cod")
+  paymentReference String?
+  paymentStatus    String      @default("pending")
+  customerName     String?
+  customerPhone    String?
+  deliveryAddress  String?
+  buyerId          Int
+  buyer            User        @relation("BuyerOrders", fields: [buyerId], references: [id])
+  items            OrderItem[]
+  createdAt        DateTime    @default(now())
 
   @@index([buyerId])
   @@index([createdAt])
@@ -126,21 +121,20 @@ model OrderItem {
   @@index([productId])
 }
 
-// سجلّ مدفوعات اشتراكات البائعين عبر بنفت (BenefitPay) اليدوي.
-// البائع يدفع لرقم بنفت الخاص بالمنصّة ثم يُدخل رقم مرجع العملية، وتبقى الحالة pending
-// حتى يؤكّدها المدير يدويًا فتُفعَّل الباقة.
+// سجل مدفوعات اشتراكات البائعين عبر التحويل البنكي اليدوي.
 model Payment {
   id           Int       @id @default(autoincrement())
   storeId      Int
   userId       Int
   plan         String
   months       Int
-  amount       Int // بالفلس (1000 فلس = 1 دينار بحريني)
+  amount       Int
   currency     String    @default("bhd")
-  method       String    @default("benefitpay")
-  reference    String // رقم مرجع عملية بنفت الذي يُدخله البائع
+  method       String    @default("bank_transfer")
+  reference    String?
   senderName   String?
-  status       String    @default("pending") // pending | approved | rejected
+  receiptUrl   String?
+  status       String    @default("pending")
   reviewedById Int?
   reviewedAt   DateTime?
   createdAt    DateTime  @default(now())
@@ -149,7 +143,7 @@ model Payment {
   @@index([status])
 }
 
-// إعدادات عامة بصيغة مفتاح/قيمة — تُستخدم لتخزين رقم بنفت الخاص بالمنصّة وصورة QR
+// إعدادات عامة بصيغة مفتاح/قيمة، منها بيانات الآيبان.
 model Setting {
   key       String   @id
   value     String
@@ -170,7 +164,6 @@ model RefundRequest {
   @@index([createdAt])
 }
 
-// علاقة المتابعة بين الزبون والمتجر (Follow). الزبون يتابع متجرًا ليصار له بالإشعارات/العروض.
 model Follow {
   id        Int      @id @default(autoincrement())
   userId    Int
