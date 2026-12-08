@@ -5,8 +5,8 @@
   "description": "سوق الأسر المنتجة - Talabati Smart Stores",
   "scripts": {
     "postinstall": "prisma generate",
-    "dev": "node -r ./server-features-preload.js server.js",
-    "start": "node -r ./server-features-preload.js server.js",
+    "dev": "node -r ./subscription-features.js -r ./server-features-preload.js server.js",
+    "start": "node -r ./subscription-features.js -r ./server-features-preload.js server.js",
     "db:generate": "prisma generate",
     "db:push": "prisma db push",
     "db:seed": "node prisma/seed.js",
@@ -16,7 +16,8 @@
   "dependencies": {
     "@prisma/client": "^5.22.0",
     "dotenv": "^16.4.5",
-    "express": "^4.21.2"
+    "express": "^4.21.2",
+    "nodemailer": "^6.10.1"
   },
   "devDependencies": { "prisma": "^5.22.0" }
 }
