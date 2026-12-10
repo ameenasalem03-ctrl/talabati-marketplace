@@ -357,7 +357,7 @@ app.get('/api/orders', requireAuth(['vendor', 'admin']), async (req, res) => {
     }
 });
 
-app.patch('/api/products/:id', requireAuth(['vendor', 'admin']), async (req, res) => {
+const updateProduct = async (req, res) => {
     try {
         const productId = Number(req.params.id);
         const product = await prisma.product.findUnique({ where: { id: productId }, include: { store: true } });
@@ -385,13 +385,28 @@ app.patch('/api/products/:id', requireAuth(['vendor', 'admin']), async (req, res
             if (!Number.isInteger(stock) || stock < 0) return res.status(400).json({ error: 'المخزون غير صحيح' });
             data.stock = stock;
         }
+        if (req.body.imageUrl !== undefined) {
+            const imageUrl = String(req.body.imageUrl).trim();
+            const validImage = !imageUrl ||
+                imageUrl.startsWith('/uploads/') ||
+                /^https:\/\//i.test(imageUrl) ||
+                /^data:image\/(png|jpeg|jpg|webp);base64,/i.test(imageUrl);
+            if (!validImage || imageUrl.length > 5 * 1024 * 1024) {
+                return res.status(400).json({ error: 'رابط أو حجم صورة المنتج غير صالح' });
+            }
+            data.imageUrl = imageUrl || null;
+        }
         const updated = await prisma.product.update({ where: { id: productId }, data, include: { store: true } });
         res.json(updated);
     } catch (error) {
         console.error(error);
         res.status(500).json({ error: 'تعذر تعديل المنتج' });
     }
-});
+};
+
+app.patch('/api/products/:id', requireAuth(['vendor', 'admin']), updateProduct);
+app.put('/api/products/:id', requireAuth(['vendor', 'admin']), updateProduct);
+
 
 app.delete('/api/products/:id', requireAuth(['vendor', 'admin']), async (req, res) => {
     try {
