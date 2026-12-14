@@ -1,0 +1,20 @@
+services:
+  - type: web
+    name: talabati-smart-stores
+    runtime: node
+    plan: free
+    buildCommand: npm ci && npx prisma generate && npx prisma db push
+    startCommand: npm start
+    healthCheckPath: /
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: DATABASE_URL
+        fromDatabase:
+          name: talabati-db
+          property: connectionString
+
+databases:
+  - name: talabati-db
+    plan: free
+    databaseName: talabati
