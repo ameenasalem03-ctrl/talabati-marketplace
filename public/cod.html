@@ -134,8 +134,6 @@
                             </div>
                             <div id="benefit-panel" hidden>
                                 <div class="pay-box">
-                                    <p class="muted">حوّل <strong>${money(total)}</strong> إلى حساب المنصّة عبر بنفت، ثم أدخل رقم مرجع العملية أدناه.</p>
-                                    <img id="benefit-qr" alt="رمز QR لبنفت" hidden>
                                     <p id="benefit-hint" class="muted"></p>
                                 </div>
                                 <div class="field">
@@ -172,21 +170,38 @@
             document.getElementById('benefit-panel').hidden = method !== 'benefitpay';
         }
 
-        // جلب بيانات حساب بنفت الخاص بالمنصّة (الاسم/الرقم/صورة QR) لعرضها للمشتري
+        // عرض رقم بنفت/التواصل الخاص بالبائعين الذين تتبع لهم منتجات السلة
         async function loadPaymentInfo() {
             try {
-                const response = await fetch('/api/payment-info');
-                if (!response.ok) return;
-                const info = await response.json();
-                const qr = document.getElementById('benefit-qr');
+                const cart = readCart();
+                const response = await fetch('/api/products');
+                if (!response.ok) throw new Error();
+                const products = await response.json();
+                const cartProducts = products.filter(product => cart.some(item => Number(item.id) === Number(product.id)));
                 const hint = document.getElementById('benefit-hint');
-                if (info.qr) { qr.src = info.qr; qr.hidden = false; }
-                const parts = [];
-                if (info.name) parts.push(`صاحب الحساب: ${info.name}`);
-                if (info.number) parts.push(`رقم بنفت: ${info.number}`);
-                if (info.note) parts.push(info.note);
-                hint.textContent = parts.join(' · ') || 'تواصل مع المنصّة للحصول على بيانات التحويل.';
-            } catch { /* تجاهل: الحقول اختيارية */ }
+                const sellers = new Map();
+                for (const product of cartProducts) {
+                    const storeName = product.store?.name || 'المتجر';
+                    const phone = String(product.store?.vendor?.contactPhone || '').trim();
+                    if (!sellers.has(storeName)) sellers.set(storeName, phone);
+                }
+
+                if (!sellers.size) {
+                    hint.textContent = 'يرجى التواصل مع المتجر لمعرفة رقم بنفت أو اختيار الدفع عند الاستلام';
+                    return;
+                }
+
+                const lines = [];
+                for (const [storeName, phone] of sellers) {
+                    lines.push(phone
+                        ? `رقم بنفت / التواصل الخاص بالمتجر (${storeName}): ${phone}`
+                        : 'يرجى التواصل مع المتجر لمعرفة رقم بنفت أو اختيار الدفع عند الاستلام');
+                }
+                hint.textContent = lines.join(' · ');
+            } catch {
+                document.getElementById('benefit-hint').textContent =
+                    'يرجى التواصل مع المتجر لمعرفة رقم بنفت أو اختيار الدفع عند الاستلام';
+            }
         }
 
         async function submitOrder(event) {

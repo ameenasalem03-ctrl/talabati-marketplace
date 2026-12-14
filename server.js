@@ -228,7 +228,15 @@ app.get('/api/products', async (req, res) => {
         }
         const products = await prisma.product.findMany({
             where,
-            include: { store: true }
+            include: {
+                store: {
+                    include: {
+                        vendor: {
+                            select: { contactPhone: true }
+                        }
+                    }
+                }
+            }
         });
         res.json(products);
     } catch (error) {
@@ -313,7 +321,7 @@ app.post('/api/orders', requireAuth(['buyer', 'vendor', 'admin']), async (req, r
 
 app.post('/api/products', requireAuth(['vendor', 'admin']), async (req, res) => {
     try {
-        const { storeName, storeDescription, name, price, description, stock, imageUrl } = req.body;
+        const { storeName, storeDescription, name, price, description, stock, imageUrl, contactPhone } = req.body;
         const numericPrice = Number(price);
         const numericStock = Number(stock);
         const trimmedName = String(name || '').trim();
@@ -331,6 +339,14 @@ app.post('/api/products', requireAuth(['vendor', 'admin']), async (req, res) => 
                 data: { name: trimmedStoreName, description: storeDescription?.trim() || null, vendorId: req.user.id }
             });
         }
+        const trimmedContactPhone = String(contactPhone || '').trim();
+        if (trimmedContactPhone && trimmedContactPhone.length > 30) {
+            return res.status(400).json({ error: 'رقم التواصل طويل جدًا' });
+        }
+        await prisma.user.update({
+            where: { id: req.user.id },
+            data: { contactPhone: trimmedContactPhone || null }
+        });
         const product = await prisma.product.create({
             data: { name: trimmedName, price: numericPrice, stock: numericStock, imageUrl: imageUrl?.trim() || null, description: description?.trim() || null, storeId: store.id },
             include: { store: true }
