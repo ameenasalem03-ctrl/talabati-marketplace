@@ -362,6 +362,7 @@
 
             orders.forEach((order, index) => {
                 const tr = document.createElement('tr');
+                if (order.id) tr.dataset.orderId = String(order.id);
 
                 const tdName = document.createElement('td'); tdName.textContent = order.customerName || '';
                 const tdPhone = document.createElement('td'); tdPhone.textContent = order.customerPhone || '';
@@ -466,6 +467,9 @@
                 const response = await fetch(`/api/orders/${order.id}`, { method: 'DELETE' });
                 if (response.ok || response.status === 204) {
                     removeMatchingBackups(order);
+                    const row = Array.from(document.getElementById('ordersTableBody').rows)
+                        .find(tableRow => tableRow.dataset.orderId === String(order.id));
+                    if (row) row.remove();
                     await fetchOrders();
                     showToast('تم حذف الطلب من الخادم', 'success', 2500);
                 } else {

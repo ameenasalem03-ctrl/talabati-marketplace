@@ -499,6 +499,32 @@ app.delete('/api/products/:id', requireAuth(['vendor', 'admin']), async (req, re
     }
 });
 
+app.delete('/api/orders/:id', requireAuth(['admin']), async (req, res) => {
+    const orderId = Number(req.params.id);
+    if (!Number.isInteger(orderId) || orderId < 1) {
+        return res.status(400).json({ error: 'معرّف الطلب غير صحيح' });
+    }
+
+    try {
+        const deleted = await prisma.$transaction(async transaction => {
+            const order = await transaction.order.findUnique({
+                where: { id: orderId },
+                select: { id: true }
+            });
+            if (!order) return false;
+
+            await transaction.orderItem.deleteMany({ where: { orderId } });
+            await transaction.order.delete({ where: { id: orderId } });
+            return true;
+        });
+        if (!deleted) return res.status(404).json({ error: 'الطلب غير موجود' });
+        res.json({ ok: true, id: orderId });
+    } catch (error) {
+        console.error(error);
+        res.status(500).json({ error: 'تعذر حذف الطلب' });
+    }
+});
+
 app.patch('/api/orders/:id/status', requireAuth(['vendor', 'admin']), async (req, res) => {
     try {
         const orderId = Number(req.params.id);
