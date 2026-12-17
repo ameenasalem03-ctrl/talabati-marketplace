@@ -220,17 +220,34 @@ app.get('/api/products', async (req, res) => {
     try {
         const user = await currentUser(req);
         const isMine = req.query.mine === 'true';
+        const requestedStoreId = req.query.storeId === undefined ? null : Number(req.query.storeId);
+        if (requestedStoreId !== null && (!Number.isInteger(requestedStoreId) || requestedStoreId < 1)) {
+            return res.status(400).json({ error: 'معرّف المتجر غير صحيح' });
+        }
         let where = { store: { status: 'active' } };
         if (isMine) {
-            where = user?.role === 'admin' ? {} : { store: { vendorId: user?.id || 0 } };
+            where = { store: { vendorId: user?.id || 0 } };
         } else if (user?.role === 'admin' && req.query.all === 'true') {
             where = {};
+        }
+        if (requestedStoreId !== null) {
+            where = isMine
+                ? { store: { id: requestedStoreId, vendorId: user?.id || 0 } }
+                : { store: { id: requestedStoreId, status: 'active' } };
         }
         const products = await prisma.product.findMany({
             where,
             include: {
                 store: {
-                    include: {
+                    select: {
+                        id: true,
+                        name: true,
+                        description: true,
+                        logoUrl: true,
+                        welcomeText: true,
+                        themeColor: true,
+                        accentColor: true,
+                        layoutOrder: true,
                         vendor: {
                             select: { contactPhone: true }
                         }
@@ -326,15 +343,33 @@ app.post('/api/products', requireAuth(['vendor', 'admin']), async (req, res) => 
         const numericStock = Number(stock);
         const trimmedName = String(name || '').trim();
         const trimmedStoreName = String(storeName || '').trim();
-        if (!trimmedStoreName || trimmedStoreName.length > LIMITS.name ||
+        const hasStoreId = req.body.storeId !== undefined;
+        if ((!trimmedStoreName && !(req.user.role === 'admin' && hasStoreId)) ||
+            trimmedStoreName.length > LIMITS.name ||
             !trimmedName || trimmedName.length > LIMITS.name ||
             String(description || '').length > LIMITS.text ||
             !Number.isFinite(numericPrice) || numericPrice < 0 ||
             !Number.isInteger(numericStock) || numericStock < 0) {
             return res.status(400).json({ error: 'يرجى تعبئة بيانات البائع والمتجر والمنتج بشكل صحيح' });
         }
-        let store = await prisma.store.findFirst({ where: { name: trimmedStoreName, vendorId: req.user.id } });
+        let store;
+        if (req.user.role === 'admin' && hasStoreId) {
+            const storeId = Number(req.body.storeId);
+            if (!Number.isInteger(storeId) || storeId < 1) {
+                return res.status(400).json({ error: 'معرّف المتجر غير صحيح' });
+            }
+            store = await prisma.store.findFirst({ where: { id: storeId, vendorId: req.user.id } });
+            if (!store) return res.status(404).json({ error: 'المتجر غير موجود في حساب المدير' });
+        } else {
+            store = await prisma.store.findFirst({ where: { name: trimmedStoreName, vendorId: req.user.id } });
+        }
         if (!store) {
+            if (req.user.role !== 'admin') {
+                const existingStore = await prisma.store.findFirst({ where: { vendorId: req.user.id } });
+                if (existingStore) {
+                    return res.status(409).json({ error: 'يمكن للبائع إنشاء متجر واحد فقط' });
+                }
+            }
             store = await prisma.store.create({
                 data: { name: trimmedStoreName, description: storeDescription?.trim() || null, vendorId: req.user.id }
             });
@@ -360,11 +395,34 @@ app.post('/api/products', requireAuth(['vendor', 'admin']), async (req, res) => 
 
 app.get('/api/orders', requireAuth(['vendor', 'admin']), async (req, res) => {
     try {
-        const filter = req.user.role === 'admin' ? {} : { items: { some: { product: { store: { vendorId: req.user.id } } } } };
+        const requestedStoreId = req.query.storeId === undefined ? null : Number(req.query.storeId);
+        if (requestedStoreId !== null && (!Number.isInteger(requestedStoreId) || requestedStoreId < 1)) {
+            return res.status(400).json({ error: 'معرّف المتجر غير صحيح' });
+        }
+        if (requestedStoreId !== null) {
+            const store = await prisma.store.findFirst({ where: { id: requestedStoreId, vendorId: req.user.id }, select: { id: true } });
+            if (!store) return res.status(404).json({ error: 'المتجر غير موجود في حسابك' });
+        }
+        const filter = requestedStoreId !== null
+            ? { items: { some: { product: { storeId: requestedStoreId } } } }
+            : req.user.role === 'admin'
+                ? {}
+                : { items: { some: { product: { store: { vendorId: req.user.id } } } } };
+        const itemFilter = requestedStoreId !== null
+            ? { product: { storeId: requestedStoreId } }
+            : req.user.role === 'admin'
+                ? undefined
+                : { product: { store: { vendorId: req.user.id } } };
         const orders = await prisma.order.findMany({
             where: filter,
             orderBy: { createdAt: 'desc' },
-            include: { buyer: true, items: { include: { product: true } } }
+            include: {
+                buyer: true,
+                items: {
+                    ...(itemFilter ? { where: itemFilter } : {}),
+                    include: { product: true }
+                }
+            }
         });
         res.json(orders);
     } catch (error) {
@@ -505,6 +563,38 @@ app.get('/api/admin/stores', requireAuth(['admin']), async (req, res) => {
     }
 });
 
+app.get('/api/admin/my-stores', requireAuth(['admin']), async (req, res) => {
+    try {
+        const stores = await prisma.store.findMany({
+            where: { vendorId: req.user.id },
+            orderBy: { createdAt: 'asc' },
+            select: { id: true, name: true, description: true }
+        });
+        res.json(stores);
+    } catch (error) {
+        console.error(error);
+        res.status(500).json({ error: 'تعذر تحميل متاجر المدير' });
+    }
+});
+
+app.post('/api/admin/my-stores', requireAuth(['admin']), async (req, res) => {
+    try {
+        const name = String(req.body.name || '').trim();
+        const description = String(req.body.description || '').trim();
+        if (!name || name.length > LIMITS.name || description.length > LIMITS.text) {
+            return res.status(400).json({ error: 'أدخل اسم متجر صحيحًا ووصفًا لا يتجاوز 2000 حرف' });
+        }
+        const store = await prisma.store.create({
+            data: { name, description: description || null, vendorId: req.user.id },
+            select: { id: true, name: true, description: true }
+        });
+        res.status(201).json(store);
+    } catch (error) {
+        console.error(error);
+        res.status(500).json({ error: 'تعذر إنشاء المتجر' });
+    }
+});
+
 app.patch('/api/admin/stores/:id', requireAuth(['admin']), async (req, res) => {
     try {
         const storeId = Number(req.params.id);
@@ -596,7 +686,17 @@ app.get('/api/stores/:id', async (req, res) => {
     try {
         const store = await prisma.store.findFirst({
             where: { id: Number(req.params.id), status: 'active' },
-            include: { products: { orderBy: { createdAt: 'desc' } } }
+            select: {
+                id: true,
+                name: true,
+                description: true,
+                logoUrl: true,
+                welcomeText: true,
+                themeColor: true,
+                accentColor: true,
+                layoutOrder: true,
+                products: { orderBy: { createdAt: 'desc' } }
+            }
         });
         if (!store) return res.status(404).json({ error: 'المتجر غير موجود أو موقوف' });
         res.json(store);
