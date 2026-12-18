@@ -55,6 +55,7 @@
         .empty { text-align: center; color: var(--muted); padding: 30px 10px; }
         .empty a { color: var(--green); font-weight: 800; text-decoration: none; }
         #message { min-height: 24px; margin-top: 14px; text-align: center; font-weight: 700; }
+        .preorder-badge { display: inline-block; margin-top: 6px; padding: 5px 9px; border-radius: 999px; background: #fff3cd; color: #7a5700; font-size: .86rem; font-weight: 700; }
         .login-link { display: inline-block; margin-top: 12px; padding: 11px 18px; border-radius: 10px; background: var(--green); color: #fff; text-decoration: none; font-weight: 700; }
     </style>
 </head>
@@ -85,6 +86,7 @@
                     .map(item => ({
                         id: Number(item.id),
                         name: String(item.name || 'منتج'),
+                        requiresPreorder: item.requiresPreorder === true,
                         price: Number(item.price) || 0,
                         quantity: Math.max(1, Math.floor(Number(item.quantity) || 1))
                     }))
@@ -152,7 +154,7 @@
                         <h2>ملخّص الطلب</h2>
                         ${cart.map(item => `
                             <div class="summary-item">
-                                <div class="name">${esc(item.name)}<small>${money(item.price)} × ${item.quantity}</small></div>
+                                <div class="name">${esc(item.name)}<small>${money(item.price)} × ${item.quantity}</small>${item.requiresPreorder?'<span class="preorder-badge">🕒 يتطلب طلباً مسبقاً (قبل بيوم)</span>':''}</div>
                                 <div>${money(item.price * item.quantity)}</div>
                             </div>
                         `).join('')}

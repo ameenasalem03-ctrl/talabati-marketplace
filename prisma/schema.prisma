@@ -75,16 +75,17 @@ model Store {
 }
 
 model Product {
-  id          Int         @id @default(autoincrement())
-  name        String
-  price       Float
-  stock       Int         @default(0)
-  imageUrl    String?
-  description String?
-  storeId     Int
-  store       Store       @relation(fields: [storeId], references: [id], onDelete: Cascade)
-  orderItems  OrderItem[]
-  createdAt   DateTime    @default(now())
+  id               Int         @id @default(autoincrement())
+  name             String
+  price            Float
+  stock            Int         @default(0)
+  imageUrl         String?
+  description      String?
+  requiresPreorder Boolean     @default(false)
+  storeId          Int
+  store            Store       @relation(fields: [storeId], references: [id], onDelete: Cascade)
+  orderItems       OrderItem[]
+  createdAt        DateTime    @default(now())
 
   @@index([storeId])
 }

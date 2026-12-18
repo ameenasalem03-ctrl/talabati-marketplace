@@ -352,6 +352,9 @@ app.post('/api/products', requireAuth(['vendor', 'admin']), async (req, res) => 
             !Number.isInteger(numericStock) || numericStock < 0) {
             return res.status(400).json({ error: 'يرجى تعبئة بيانات البائع والمتجر والمنتج بشكل صحيح' });
         }
+        if (req.body.requiresPreorder !== undefined && typeof req.body.requiresPreorder !== 'boolean') {
+            return res.status(400).json({ error: 'حالة الطلب المسبق غير صحيحة' });
+        }
         let store;
         if (req.user.role === 'admin' && hasStoreId) {
             const storeId = Number(req.body.storeId);
@@ -383,7 +386,15 @@ app.post('/api/products', requireAuth(['vendor', 'admin']), async (req, res) => 
             data: { contactPhone: trimmedContactPhone || null }
         });
         const product = await prisma.product.create({
-            data: { name: trimmedName, price: numericPrice, stock: numericStock, imageUrl: imageUrl?.trim() || null, description: description?.trim() || null, storeId: store.id },
+            data: {
+                name: trimmedName,
+                price: numericPrice,
+                stock: numericStock,
+                imageUrl: imageUrl?.trim() || null,
+                description: description?.trim() || null,
+                requiresPreorder: req.body.requiresPreorder === true,
+                storeId: store.id
+            },
             include: { store: true }
         });
         res.status(201).json(product);
@@ -458,6 +469,12 @@ const updateProduct = async (req, res) => {
             const stock = Number(req.body.stock);
             if (!Number.isInteger(stock) || stock < 0) return res.status(400).json({ error: 'المخزون غير صحيح' });
             data.stock = stock;
+        }
+        if (req.body.requiresPreorder !== undefined) {
+            if (typeof req.body.requiresPreorder !== 'boolean') {
+                return res.status(400).json({ error: 'حالة الطلب المسبق غير صحيحة' });
+            }
+            data.requiresPreorder = req.body.requiresPreorder;
         }
         if (req.body.imageUrl !== undefined) {
             const imageUrl = String(req.body.imageUrl).trim();
