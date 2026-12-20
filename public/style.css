@@ -391,6 +391,7 @@ body {
 }
 
 .catalog-price {
+  display: none;
   align-self: flex-start;
   margin: 6px 0 8px;
   color: var(--charcoal);
