@@ -15,9 +15,22 @@
 </head>
 <body>
 <main class="site-shell">
-  <nav class="top-nav" aria-label="التنقل"><a class="nav-brand" href="index.html">المتجر الذكي</a><div class="nav-links"><a href="index.html">الرئيسية</a><a href="products.html">تصفح المنتجات</a><a href="cart.html">السلة</a><a href="my-orders.html">طلباتي</a><a href="login.html">تسجيل الدخول</a><a href="manager.html">لوحة المدير</a><a href="admin.html">إضافة منتج</a></div></nav>
-  <header class="hero home-hero"><div class="hero-copy"><h1>المتجر الذكي</h1><p>اكتشفي منتجات الأسر المنتجة والمشاريع المنزلية من متاجر مميزة، وتسوقي بسهولة وادعمي المشاريع المحلية.</p><div class="hero-actions"><a class="button" href="products.html">تصفح المنتجات</a><a class="button button-secondary" href="login.html">افتح متجرك</a></div></div><div class="hero-art" aria-hidden="true"><img id="hero-product-image" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='600'%3E%3Crect width='100%25' height='100%25' fill='%23edf4df'/%3E%3Ctext x='50%25' y='50%25' text-anchor='middle' dominant-baseline='middle' font-family='sans-serif' font-size='42' fill='%232f7d32'%3Eالمتجر الذكي%3C/text%3E%3C/svg%3E" alt=""></div></header>
-  <section class="featured-section"><div class="section-heading"><h2>المتاجر المميزة</h2><a href="products.html">عرض الكل</a></div><div id="featured-stores" class="featured-stores" aria-live="polite"><p class="empty">جارٍ تحميل المتاجر…</p></div></section>
+  <nav class="top-nav" aria-label="التنقل">
+    <a class="nav-brand" href="index.html">المتجر الذكي</a>
+    <label class="nav-search" aria-label="البحث في المنتجات"><input id="global-search" type="search" placeholder="ابحثي عن منتج أو متجر..." autocomplete="off"></label>
+    <div class="nav-links"><a href="index.html">الرئيسية</a><a href="products.html">تصفح المنتجات</a><a href="cart.html">السلة</a><a href="my-orders.html">طلباتي</a><a href="login.html">تسجيل الدخول</a><a href="manager.html">لوحة المدير</a><a href="admin.html">إضافة منتج</a></div>
+  </nav>
+  <header class="hero home-hero">
+    <div class="hero-copy"><h1>ذوقك المميز، من حولك.</h1><p>اكتشفي منتجات الأسر المنتجة والمشاريع المنزلية في منصة تجمع أجمل الاختيارات من متاجر البحرين.</p><div class="hero-actions"><a class="button" href="#featured-stores">تصفح المتاجر</a><a class="button button-secondary" href="login.html">افتح متجرك</a></div></div>
+    <div class="hero-art" aria-label="صورة عرض"><img id="hero-product-image" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='600'%3E%3Crect width='100%25' height='100%25' fill='%23ede6dc'/%3E%3Ctext x='50%25' y='50%25' text-anchor='middle' dominant-baseline='middle' font-family='sans-serif' font-size='42' fill='%231e1e1e'%3Eالمتجر الذكي%3C/text%3E%3C/svg%3E" alt="اختيارات المتجر الذكي"></div>
+    <div class="home-feature-strip" aria-label="مميزات المتجر">
+      <div class="feature-pill"><span>✦</span><span>منتجات منزلية طازجة</span></div>
+      <div class="feature-pill"><span>♡</span><span>دعم الأسر المنتجة</span></div>
+      <div class="feature-pill"><span>↗</span><span>طلب سريع ومباشر</span></div>
+      <div class="feature-pill"><span>▦</span><span>تنوع المتاجر</span></div>
+    </div>
+  </header>
+  <section id="featured-stores" class="featured-section"><div class="section-heading"><h2>المتاجر المميزة</h2><a href="products.html">عرض الكل ←</a></div><div id="featured-stores-grid" class="featured-stores" aria-live="polite"><p class="empty">جارٍ تحميل المتاجر…</p></div></section>
   <section class="latest-products-section"><h2>أحدث المنتجات</h2><div id="products" class="products product-grid" aria-live="polite"><p class="empty">جارٍ تحميل المنتجات…</p></div><div id="catalog-message" role="status" aria-live="polite"></div></section>
   <section class="panel"><h2>رأيك يهمنا</h2><p class="muted">قيّمي تجربتك أو اكتبي اقتراحًا يساعدنا على تطوير التطبيق.</p><div class="feedback"><div id="stars" aria-label="التقييم من خمس نجوم"><button type="button" data-rating="1" aria-label="نجمة واحدة">★</button><button type="button" data-rating="2" aria-label="نجمتان">★</button><button type="button" data-rating="3" aria-label="ثلاث نجوم">★</button><button type="button" data-rating="4" aria-label="أربع نجوم">★</button><button type="button" data-rating="5" aria-label="خمس نجوم">★</button></div><select id="feedback-audience" aria-label="نوع المرسل"><option value="">اختر نوعك</option><option value="vendor">بائع / أسرة منتجة</option><option value="buyer">مشتري</option></select><textarea id="feedback-comment" placeholder="اكتب ملاحظتك أو اقتراحك هنا..."></textarea><button id="feedback-submit" type="button">إرسال الرأي</button><div id="feedback-message" role="status"></div></div></section>
 </main>
@@ -29,17 +42,28 @@
   const imageSrc=value=>{const v=String(value||'').trim();return v.startsWith('/uploads/')||/^https:\/\//i.test(v)||/^data:image\/(png|jpeg|jpg|webp);base64,/i.test(v)?v:FALLBACK_IMAGE};
   const SITE_URL='https://talabati-h8zu.onrender.com';
   const whatsappUrl=(name,store,storeId)=>{const page=storeId?`${SITE_URL}/store.html?id=${encodeURIComponent(storeId)}`:`${SITE_URL}/products.html`;return `https://wa.me/?text=${encodeURIComponent(`شاهدوا المنتج "${name}" من متجر "${store}".\n${page}`)}`};
-  async function loadProducts(){const root=document.getElementById('products');try{const response=await fetch('/api/products');const products=await response.json();if(!response.ok)throw Error(products.error||'تعذر تحميل المنتجات');
+  let allProducts=[];
+  function renderProducts(products){
+    const root=document.getElementById('products');
+    root.innerHTML=products.length?products.slice(0,8).map(p=>`<article class="catalog-card"><div class="catalog-image-wrap"><button class="catalog-image-button" type="button" data-lightbox-src="${esc(imageSrc(p.imageUrl))}" data-lightbox-alt="${esc(p.name)}" aria-label="تكبير صورة ${esc(p.name)}"><img class="catalog-image" src="${esc(imageSrc(p.imageUrl))}" alt="${esc(p.name)}" loading="lazy" onerror="this.onerror=null;this.src='${FALLBACK_IMAGE}'"></button><span class="catalog-store-badge">${esc(p.store?.name||'متجر مميز')}</span></div><div class="catalog-content"><h3>${esc(p.name)}</h3><div class="catalog-price">${Number(p.price).toFixed(3)} د.ب</div>${p.requiresPreorder?'<span class="preorder-badge">🕒 يتطلب طلباً مسبقاً (قبل بيوم)</span>':''}<div class="catalog-actions"><button class="catalog-add-button" type="button" data-add-cart data-id="${Number(p.id)}" data-name="${esc(p.name)}" data-price="${Number(p.price)}" data-image="${esc(imageSrc(p.imageUrl))}" data-preorder="${p.requiresPreorder===true}">أضف للسلة</button><a class="catalog-share-button" href="${whatsappUrl(p.name,p.store?.name||'',p.store?.id)}" target="_blank" rel="noopener noreferrer" aria-label="مشاركة عبر واتساب" title="مشاركة عبر واتساب">↗</a></div></div></article>`).join(''):'<p class="empty">لا توجد منتجات مطابقة للبحث.</p>';
+  }
+  async function loadProducts(){try{const response=await fetch('/api/products');const products=await response.json();if(!response.ok)throw Error(products.error||'تعذر تحميل المنتجات');
+    allProducts=products;
     const stores=new Map();
     products.forEach(p=>{if(p.store?.id&&!stores.has(p.store.id))stores.set(p.store.id,p.store)});
-    const featured=document.getElementById('featured-stores');
-    featured.innerHTML=stores.size?[...stores.values()].slice(0,8).map(store=>`<a class="featured-store" href="store.html?id=${encodeURIComponent(store.id)}"><span class="featured-store-logo">${store.logoUrl?`<img src="${esc(imageSrc(store.logoUrl))}" alt="">`:esc((store.name||'م').trim().charAt(0))}</span><span><strong>${esc(store.name||'متجر')}</strong><span>تصفح منتجات المتجر</span></span></a>`).join(''):'<p class="empty">لا توجد متاجر مسجلة حاليًا.</p>';
+    const featured=document.getElementById('featured-stores-grid');
+    featured.innerHTML=stores.size?[...stores.values()].slice(0,8).map(store=>`<a class="featured-store" href="store.html?id=${encodeURIComponent(store.id)}"><span class="featured-store-logo">${store.logoUrl?`<img src="${esc(imageSrc(store.logoUrl))}" alt="">`:esc((store.name||'م').trim().charAt(0))}</span><span class="featured-store-copy"><strong>${esc(store.name||'متجر')}</strong><span class="featured-link">استكشف المتجر ←</span></span></a>`).join(''):'<p class="empty">لا توجد متاجر مسجلة حاليًا.</p>';
     const heroImage=document.getElementById('hero-product-image');
     if(heroImage&&products.length)heroImage.src=imageSrc(products[0].imageUrl);
-    root.innerHTML=products.length?products.slice(0,8).map(p=>`<article class="catalog-card"><button class="catalog-image-button" type="button" data-lightbox-src="${esc(imageSrc(p.imageUrl))}" data-lightbox-alt="${esc(p.name)}" aria-label="تكبير صورة ${esc(p.name)}"><img class="catalog-image" src="${esc(imageSrc(p.imageUrl))}" alt="${esc(p.name)}" loading="lazy" onerror="this.onerror=null;this.src='${FALLBACK_IMAGE}'"></button><div class="catalog-content"><h3>${esc(p.name)}</h3><p class="catalog-store">${esc(p.store?.name||'')}</p><div class="catalog-price">${Number(p.price).toFixed(3)} د.ب</div>${p.requiresPreorder?'<span class="preorder-badge">🕒 يتطلب طلباً مسبقاً (قبل بيوم)</span>':''}<div class="catalog-actions"><button class="catalog-add-button" type="button" data-add-cart data-id="${Number(p.id)}" data-name="${esc(p.name)}" data-price="${Number(p.price)}" data-image="${esc(imageSrc(p.imageUrl))}" data-preorder="${p.requiresPreorder===true}">أضف للسلة</button><a class="catalog-share-button" href="${whatsappUrl(p.name,p.store?.name||'',p.store?.id)}" target="_blank" rel="noopener noreferrer">مشاركة عبر واتساب</a></div></div></article>`).join(''):'<p class="empty">لا توجد منتجات متاحة حاليًا.</p>'
-  }catch(error){root.innerHTML=`<p class="empty">${esc(error.message)}</p>`}}
+    renderProducts(products);
+  }catch(error){document.getElementById('products').innerHTML=`<p class="empty">${esc(error.message)}</p>`}}
   let selectedRating=0;document.querySelectorAll('#stars button').forEach(button=>button.addEventListener('click',()=>{selectedRating=Number(button.dataset.rating);document.querySelectorAll('#stars button').forEach(star=>{star.style.color=Number(star.dataset.rating)<=selectedRating?'#e6a928':'#c8d0c4'})}));
   document.getElementById('feedback-submit').addEventListener('click',async()=>{const message=document.getElementById('feedback-message'),comment=document.getElementById('feedback-comment').value.trim(),audience=document.getElementById('feedback-audience').value;if(!selectedRating||!audience||!comment){message.textContent='اختر نوعك وعدد النجوم واكتب رأيك أو اقتراحك.';return}try{const response=await fetch('/api/feedback',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({rating:selectedRating,audience,comment})}),result=await response.json();message.textContent=response.ok?'شكرًا لك، وصل رأيك بنجاح.':(result.error||'تعذر الإرسال');if(response.ok){document.getElementById('feedback-comment').value='';document.getElementById('feedback-audience').value='';selectedRating=0;document.querySelectorAll('#stars button').forEach(star=>star.style.color='#c8d0c4')}}catch{message.textContent='تعذر الإرسال، حاول مرة أخرى.'}});
+  document.getElementById('global-search').addEventListener('input',event=>{
+    const query=event.target.value.trim().toLowerCase();
+    if(!query){renderProducts(allProducts);return}
+    renderProducts(allProducts.filter(p=>[p.name,p.description,p.store?.name].some(value=>String(value||'').toLowerCase().includes(query))));
+  });
   loadProducts();
 </script>
 </body>

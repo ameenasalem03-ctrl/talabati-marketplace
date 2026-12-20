@@ -1,20 +1,67 @@
 <!doctype html>
-<html lang="ar" dir="rtl"><head>
-<meta property="og:title" content="المتجر الذكي - منصة الأسر المنتجة والمشاريع المنزلية">
-<meta property="og:description" content="اكتشفوا منتجات مميزة من الأسر المنتجة والمشاريع المنزلية، وتسوقوا بسهولة وادعموا المشاريع المحلية عبر المتجر الذكي.">
-<meta property="og:url" content="https://talabati-h8zu.onrender.com"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>المنتجات</title>
-<link rel="stylesheet" href="style.css">
-<style>.contact { color: var(--emerald); }</style></head>
-<body><main class="site-shell"><nav class="top-nav" aria-label="التنقل"><a class="nav-brand" href="index.html">المتجر الذكي</a><div class="nav-links"><a href="index.html">الرئيسية</a><a href="products.html">المنتجات</a><a href="cart.html">السلة (<span id="count">0</span>)</a><a href="my-orders.html">طلباتي</a><a href="admin.html">إضافة منتج</a></div></nav><header class="hero"><div><h1>تصفح المنتجات</h1><p>منتجات محلية منظمة من متاجر الأسر المنتجة والمشاريع المنزلية.</p><div class="hero-actions"><a class="button" href="index.html">المتاجر المميزة</a></div></div></header><section class="panel"><div class="section-heading"><h2>جميع المنتجات</h2></div><div id="products" class="product-grid"><p class="empty">جارٍ تحميل المنتجات…</p></div></section><div id="catalog-message" role="status" aria-live="polite"></div>
-<div id="product-lightbox" class="product-lightbox" role="dialog" aria-modal="true" aria-label="صورة المنتج مكبرة" hidden><div class="product-lightbox-content"><button id="product-lightbox-close" class="product-lightbox-close" type="button" aria-label="إغلاق">×</button><img id="product-lightbox-image" class="product-lightbox-image" alt="صورة المنتج مكبرة"></div></div>
+<html lang="ar" dir="rtl">
+<head>
+  <meta property="og:title" content="المتجر الذكي - منصة الأسر المنتجة والمشاريع المنزلية">
+  <meta property="og:description" content="اكتشفوا منتجات مميزة من الأسر المنتجة والمشاريع المنزلية، وتسوقوا بسهولة وادعموا المشاريع المحلية عبر المتجر الذكي.">
+  <meta property="og:url" content="https://talabati-h8zu.onrender.com">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>المنتجات | المتجر الذكي</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="site-shell">
+  <nav class="top-nav" aria-label="التنقل">
+    <a class="nav-brand" href="index.html">المتجر الذكي</a>
+    <label class="nav-search" aria-label="البحث في المنتجات"><input id="global-search" type="search" placeholder="ابحثي عن منتج أو متجر..." autocomplete="off"></label>
+    <div class="nav-links"><a href="index.html">الرئيسية</a><a href="products.html">المنتجات</a><a href="cart.html">السلة (<span id="count">0</span>)</a><a href="my-orders.html">طلباتي</a><a href="admin.html">إضافة منتج</a></div>
+  </nav>
+  <header class="hero">
+    <div><h1>تصفح المنتجات</h1><p>اختيارات محلية منظمة من متاجر الأسر المنتجة والمشاريع المنزلية.</p><div class="hero-actions"><a class="button" href="index.html">المتاجر المميزة</a></div></div>
+  </header>
+  <section class="latest-products-section">
+    <div class="section-heading"><h2>جميع المنتجات</h2></div>
+    <div id="products" class="product-grid"><p class="empty">جارٍ تحميل المنتجات…</p></div>
+  </section>
+  <div id="catalog-message" role="status" aria-live="polite"></div>
+</main>
+<div id="product-lightbox" class="product-lightbox" role="dialog" aria-modal="true" aria-label="صورة المنتج مكبرة" hidden>
+  <div class="product-lightbox-content"><button id="product-lightbox-close" class="product-lightbox-close" type="button" aria-label="إغلاق">×</button><img id="product-lightbox-image" class="product-lightbox-image" alt="صورة المنتج مكبرة"></div>
+</div>
 <script src="product-view.js" defer></script>
 <script>
-const FALLBACK_IMAGE='data:image/svg+xml;charset=UTF-8,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="640" height="420"><rect width="100%" height="100%" fill="#edf3e9"/><text x="50%" y="50%" text-anchor="middle" dominant-baseline="middle" font-family="sans-serif" font-size="28" fill="#54733b">لا توجد صورة</text></svg>');
+const FALLBACK_IMAGE='data:image/svg+xml;charset=UTF-8,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="640" height="420"><rect width="100%" height="100%" fill="#f2f2f2"/><text x="50%" y="50%" text-anchor="middle" dominant-baseline="middle" font-family="sans-serif" font-size="28" fill="#1e1e1e">لا توجد صورة</text></svg>');
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const imageSrc=value=>{const v=String(value||'').trim();return v.startsWith('/uploads/')||/^https:\/\//i.test(v)||/^data:image\/(png|jpeg|jpg|webp);base64,/i.test(v)?v:FALLBACK_IMAGE};
 const SITE_URL='https://talabati-h8zu.onrender.com';
 const whatsappUrl=(name,store,storeId)=>{const page=storeId?`${SITE_URL}/store.html?id=${encodeURIComponent(storeId)}`:`${SITE_URL}/products.html`;return `https://wa.me/?text=${encodeURIComponent(`شاهدوا المنتج "${name}" من متجر "${store}".\n${page}`)}`};
+let allProducts=[];
 function refreshCount(){let cart=[];try{const saved=JSON.parse(localStorage.getItem('cart')||'[]');if(Array.isArray(saved))cart=saved}catch{}document.getElementById('count').textContent=cart.reduce((sum,item)=>sum+Number(item.quantity||0),0)}
-async function load(){const root=document.getElementById('products');try{const response=await fetch('/api/products');const products=await response.json();if(!response.ok)throw Error(products.error||'تعذر تحميل المنتجات');root.innerHTML=products.length?products.map(p=>{const phone=p.store?.vendor?.contactPhone||p.store?.contactPhone||'';const image=imageSrc(p.imageUrl);return `<article class="catalog-card"><button class="catalog-image-button" type="button" data-lightbox-src="${esc(image)}" data-lightbox-alt="${esc(p.name)}" aria-label="تكبير صورة ${esc(p.name)}"><img class="catalog-image" src="${esc(image)}" alt="${esc(p.name)}" loading="lazy" onerror="this.onerror=null;this.src='${FALLBACK_IMAGE}'"></button><div class="catalog-content"><h2>${esc(p.name)}</h2><p class="catalog-store">${esc(p.store?.name||'')}</p><p class="catalog-description">${esc(p.description||'')}</p><strong class="catalog-price">${Number(p.price).toFixed(3)} د.ب</strong>${p.requiresPreorder?'<span class="preorder-badge">🕒 يتطلب طلباً مسبقاً (قبل بيوم)</span>':''}${phone?`<p><a class="contact" href="tel:${esc(phone)}">اتصال بالبائع: ${esc(phone)}</a></p>`:''}<div class="catalog-actions"><button class="catalog-add-button" type="button" data-add-cart data-id="${Number(p.id)}" data-name="${esc(p.name)}" data-price="${Number(p.price)}" data-image="${esc(image)}" data-preorder="${p.requiresPreorder===true}">أضف للسلة</button><a class="catalog-share-button" href="${whatsappUrl(p.name,p.store?.name||'',p.store?.id)}" target="_blank" rel="noopener noreferrer">مشاركة عبر واتساب</a></div></div></article>`}).join(''):'<p class="empty">لا توجد منتجات متاحة حاليًا.</p>'}catch(error){root.innerHTML=`<p class="empty">${esc(error.message)}</p>`}}
-document.addEventListener('cart:updated',refreshCount);load();refreshCount();
-</script></main></body></html>
+function renderProducts(products){
+  const root=document.getElementById('products');
+  root.innerHTML=products.length?products.map(p=>{
+    const phone=p.store?.vendor?.contactPhone||p.store?.contactPhone||'';
+    const image=imageSrc(p.imageUrl);
+    return `<article class="catalog-card"><div class="catalog-image-wrap"><button class="catalog-image-button" type="button" data-lightbox-src="${esc(image)}" data-lightbox-alt="${esc(p.name)}" aria-label="تكبير صورة ${esc(p.name)}"><img class="catalog-image" src="${esc(image)}" alt="${esc(p.name)}" loading="lazy" onerror="this.onerror=null;this.src='${FALLBACK_IMAGE}'"></button><span class="catalog-store-badge">${esc(p.store?.name||'متجر مميز')}</span></div><div class="catalog-content"><h2>${esc(p.name)}</h2><p class="catalog-description">${esc(p.description||'')}</p><strong class="catalog-price">${Number(p.price).toFixed(3)} د.ب</strong>${p.requiresPreorder?'<span class="preorder-badge">🕒 يتطلب طلباً مسبقاً (قبل بيوم)</span>':''}${phone?`<p><a class="contact" href="tel:${esc(phone)}">اتصال بالبائع: ${esc(phone)}</a></p>`:''}<div class="catalog-actions"><button class="catalog-add-button" type="button" data-add-cart data-id="${Number(p.id)}" data-name="${esc(p.name)}" data-price="${Number(p.price)}" data-image="${esc(image)}" data-preorder="${p.requiresPreorder===true}">أضف للسلة</button><a class="catalog-share-button" href="${whatsappUrl(p.name,p.store?.name||'',p.store?.id)}" target="_blank" rel="noopener noreferrer" aria-label="مشاركة عبر واتساب" title="مشاركة عبر واتساب">↗</a></div></div></article>`;
+  }).join(''):'<p class="empty">لا توجد منتجات مطابقة للبحث.</p>';
+}
+async function load(){
+  const root=document.getElementById('products');
+  try{
+    const response=await fetch('/api/products');
+    const products=await response.json();
+    if(!response.ok)throw Error(products.error||'تعذر تحميل المنتجات');
+    allProducts=products;
+    renderProducts(products);
+  }catch(error){root.innerHTML=`<p class="empty">${esc(error.message)}</p>`}
+}
+document.getElementById('global-search').addEventListener('input',event=>{
+  const query=event.target.value.trim().toLowerCase();
+  renderProducts(query?allProducts.filter(p=>[p.name,p.description,p.store?.name].some(value=>String(value||'').toLowerCase().includes(query))):allProducts);
+});
+document.addEventListener('cart:updated',refreshCount);
+load();
+refreshCount();
+</script>
+</body>
+</html>

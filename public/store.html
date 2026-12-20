@@ -1,14 +1,61 @@
 <!doctype html>
-<html lang="ar" dir="rtl"><head>
-<meta property="og:title" content="المتجر الذكي - منصة الأسر المنتجة والمشاريع المنزلية">
-<meta property="og:description" content="اكتشفوا منتجات مميزة من الأسر المنتجة والمشاريع المنزلية، وتسوقوا بسهولة وادعموا المشاريع المحلية عبر المتجر الذكي.">
-<meta property="og:url" content="https://talabati-h8zu.onrender.com"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>متجر البائع</title><link rel="stylesheet" href="style.css"></head><body><main class="site-shell"><nav class="top-nav" aria-label="التنقل"><a class="nav-brand" href="index.html">المتجر الذكي</a><div class="nav-links"><a href="index.html">الرئيسية</a><a href="products.html">المنتجات</a><a href="cart.html">السلة</a><a href="my-orders.html">طلباتي</a></div></nav><div id="app"><p class="empty">جارٍ تحميل المتجر…</p></div>
-<div id="product-lightbox" class="product-lightbox" role="dialog" aria-modal="true" aria-label="صورة المنتج مكبرة" hidden><div class="product-lightbox-content"><button id="product-lightbox-close" class="product-lightbox-close" type="button" aria-label="إغلاق">×</button><img id="product-lightbox-image" class="product-lightbox-image" alt="صورة المنتج مكبرة"></div></div>
+<html lang="ar" dir="rtl">
+<head>
+  <meta property="og:title" content="المتجر الذكي - منصة الأسر المنتجة والمشاريع المنزلية">
+  <meta property="og:description" content="اكتشفوا منتجات مميزة من الأسر المنتجة والمشاريع المنزلية، وتسوقوا بسهولة وادعموا المشاريع المحلية عبر المتجر الذكي.">
+  <meta property="og:url" content="https://talabati-h8zu.onrender.com">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>متجر البائع</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="site-shell">
+  <nav class="top-nav" aria-label="التنقل">
+    <a class="nav-brand" href="index.html">المتجر الذكي</a>
+    <label class="nav-search" aria-label="البحث في منتجات المتجر"><input id="global-search" type="search" placeholder="ابحثي داخل المتجر..." autocomplete="off"></label>
+    <div class="nav-links"><a href="index.html">الرئيسية</a><a href="products.html">المنتجات</a><a href="cart.html">السلة</a><a href="my-orders.html">طلباتي</a></div>
+  </nav>
+  <div id="app"><p class="empty">جارٍ تحميل المتجر…</p></div>
+</main>
+<div id="product-lightbox" class="product-lightbox" role="dialog" aria-modal="true" aria-label="صورة المنتج مكبرة" hidden>
+  <div class="product-lightbox-content"><button id="product-lightbox-close" class="product-lightbox-close" type="button" aria-label="إغلاق">×</button><img id="product-lightbox-image" class="product-lightbox-image" alt="صورة المنتج مكبرة"></div>
+</div>
 <div id="catalog-message" role="status" aria-live="polite"></div>
 <script src="product-view.js" defer></script>
 <script>
-const id=new URLSearchParams(location.search).get('id'),FALLBACK_IMAGE='data:image/svg+xml;charset=UTF-8,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="640" height="420"><rect width="100%" height="100%" fill="#edf3e9"/><text x="50%" y="50%" text-anchor="middle" dominant-baseline="middle" font-family="sans-serif" font-size="28" fill="#54733b">لا توجد صورة</text></svg>'),esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])),imageSrc=value=>{const v=String(value||'').trim();return v.startsWith('/uploads/')||/^https:\/\//i.test(v)||/^data:image\/(png|jpeg|jpg|webp);base64,/i.test(v)?v:FALLBACK_IMAGE};
+const id=new URLSearchParams(location.search).get('id');
+const FALLBACK_IMAGE='data:image/svg+xml;charset=UTF-8,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="640" height="420"><rect width="100%" height="100%" fill="#f2f2f2"/><text x="50%" y="50%" text-anchor="middle" dominant-baseline="middle" font-family="sans-serif" font-size="28" fill="#1e1e1e">لا توجد صورة</text></svg>');
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const imageSrc=value=>{const v=String(value||'').trim();return v.startsWith('/uploads/')||/^https:\/\//i.test(v)||/^data:image\/(png|jpeg|jpg|webp);base64,/i.test(v)?v:FALLBACK_IMAGE};
 const SITE_URL='https://talabati-h8zu.onrender.com';
 const whatsappUrl=(name,store,storeId)=>{const page=storeId?`${SITE_URL}/store.html?id=${encodeURIComponent(storeId)}`:`${SITE_URL}/products.html`;return `https://wa.me/?text=${encodeURIComponent(`شاهدوا المنتج "${name}" من متجر "${store}".\n${page}`)}`};
-async function load(){const app=document.getElementById('app');if(!id){app.innerHTML='<p class="empty">لم يتم تحديد المتجر.</p>';return}try{const response=await fetch(`/api/stores/${encodeURIComponent(id)}`),store=await response.json();if(!response.ok)throw Error(store.error||'تعذر تحميل المتجر');document.title=store.name;app.innerHTML=`<header class="hero"><h1>${esc(store.name)}</h1><p>${esc(store.welcomeText||store.description||'')}</p></header><section class="grid product-grid">${(store.products||[]).map(p=>{const image=imageSrc(p.imageUrl);return `<article class="catalog-card"><button class="catalog-image-button" type="button" data-lightbox-src="${esc(image)}" data-lightbox-alt="${esc(p.name)}" aria-label="تكبير صورة ${esc(p.name)}"><img class="catalog-image" src="${esc(image)}" alt="${esc(p.name)}" loading="lazy" onerror="this.onerror=null;this.src='${FALLBACK_IMAGE}'"></button><div class="catalog-content"><h2>${esc(p.name)}</h2><p class="catalog-store">${esc(store.name)}</p><p class="catalog-description">${esc(p.description||'')}</p><strong class="catalog-price">${Number(p.price).toFixed(3)} د.ب</strong>${p.requiresPreorder?'<span class="preorder-badge">🕒 يتطلب طلباً مسبقاً (قبل بيوم)</span>':''}<div class="catalog-actions"><button class="catalog-add-button" type="button" data-add-cart data-id="${Number(p.id)}" data-name="${esc(p.name)}" data-price="${Number(p.price)}" data-image="${esc(image)}" data-preorder="${p.requiresPreorder===true}">أضف للسلة</button><a class="catalog-share-button" href="${whatsappUrl(p.name,store.name,store.id)}" target="_blank" rel="noopener noreferrer">مشاركة عبر واتساب</a></div></div></article>`}).join('')||'<p class="empty">لا توجد منتجات متاحة حاليًا.</p>'}</section>`}catch(error){app.innerHTML=`<p class="empty">${esc(error.message)}</p>`}}load();
-</script></main></body></html>
+let storeData=null;
+function renderStoreProducts(query=''){
+  if(!storeData)return;
+  const normalized=query.trim().toLowerCase();
+  const products=(storeData.products||[]).filter(p=>!normalized||[p.name,p.description].some(value=>String(value||'').toLowerCase().includes(normalized)));
+  const grid=document.getElementById('store-products');
+  grid.innerHTML=products.map(p=>{
+    const image=imageSrc(p.imageUrl);
+    return `<article class="catalog-card"><div class="catalog-image-wrap"><button class="catalog-image-button" type="button" data-lightbox-src="${esc(image)}" data-lightbox-alt="${esc(p.name)}" aria-label="تكبير صورة ${esc(p.name)}"><img class="catalog-image" src="${esc(image)}" alt="${esc(p.name)}" loading="lazy" onerror="this.onerror=null;this.src='${FALLBACK_IMAGE}'"></button><span class="catalog-store-badge">${esc(storeData.name)}</span></div><div class="catalog-content"><h2>${esc(p.name)}</h2><p class="catalog-description">${esc(p.description||'')}</p><strong class="catalog-price">${Number(p.price).toFixed(3)} د.ب</strong>${p.requiresPreorder?'<span class="preorder-badge">🕒 يتطلب طلباً مسبقاً (قبل بيوم)</span>':''}<div class="catalog-actions"><button class="catalog-add-button" type="button" data-add-cart data-id="${Number(p.id)}" data-name="${esc(p.name)}" data-price="${Number(p.price)}" data-image="${esc(image)}" data-preorder="${p.requiresPreorder===true}">أضف للسلة</button><a class="catalog-share-button" href="${whatsappUrl(p.name,storeData.name,storeData.id)}" target="_blank" rel="noopener noreferrer" aria-label="مشاركة عبر واتساب" title="مشاركة عبر واتساب">↗</a></div></div></article>`;
+  }).join('')||'<p class="empty">لا توجد منتجات مطابقة للبحث.</p>';
+}
+async function load(){
+  const app=document.getElementById('app');
+  if(!id){app.innerHTML='<p class="empty">لم يتم تحديد المتجر.</p>';return}
+  try{
+    const response=await fetch(`/api/stores/${encodeURIComponent(id)}`);
+    const store=await response.json();
+    if(!response.ok)throw Error(store.error||'تعذر تحميل المتجر');
+    storeData=store;
+    document.title=store.name;
+    app.innerHTML=`<header class="store-hero"><h1>${esc(store.name)}</h1><p>${esc(store.welcomeText||store.description||'اكتشفي منتجات هذا المتجر المحلي الفريدة.')}</p></header><section class="latest-products-section"><div id="store-products" class="grid product-grid"></div></section>`;
+    renderStoreProducts();
+  }catch(error){app.innerHTML=`<p class="empty">${esc(error.message)}</p>`}
+}
+document.getElementById('global-search').addEventListener('input',event=>renderStoreProducts(event.target.value));
+load();
+</script>
+</body>
+</html>
