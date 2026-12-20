@@ -3,17 +3,48 @@
   const image = document.getElementById('product-lightbox-image');
   const closeButton = document.getElementById('product-lightbox-close');
   if (!lightbox || !image || !closeButton) return;
+  let lastTrigger;
 
   const close = () => {
     lightbox.hidden = true;
     image.removeAttribute('src');
+    lastTrigger?.focus();
+    lastTrigger = null;
   };
 
   document.addEventListener('click', event => {
-    const trigger = event.target.closest('[data-lightbox-src]');
+    const trigger = event.target.closest('[data-product-modal]');
     if (trigger) {
-      image.src = trigger.dataset.lightboxSrc;
-      image.alt = trigger.dataset.lightboxAlt || 'صورة المنتج مكبرة';
+      lastTrigger = trigger;
+      const title = document.getElementById('product-lightbox-title');
+      const description = document.getElementById('product-lightbox-description');
+      const store = document.getElementById('product-lightbox-store');
+      const price = document.getElementById('product-lightbox-price');
+      const preorder = document.getElementById('product-lightbox-preorder');
+      const contact = document.getElementById('product-lightbox-contact');
+      const addButton = document.getElementById('product-lightbox-add');
+
+      image.src = trigger.dataset.image;
+      image.alt = trigger.dataset.name || 'صورة المنتج';
+      title.textContent = trigger.dataset.name || '';
+      description.textContent = trigger.dataset.description || '';
+      store.textContent = trigger.dataset.store || '';
+      price.textContent = `${Number(trigger.dataset.price).toFixed(3)} د.ب`;
+      preorder.hidden = trigger.dataset.preorder !== 'true';
+      contact.hidden = !trigger.dataset.contact;
+      if (trigger.dataset.contact) {
+        contact.href = `tel:${trigger.dataset.contact}`;
+        contact.textContent = `اتصال بالبائع: ${trigger.dataset.contact}`;
+      } else {
+        contact.removeAttribute('href');
+        contact.textContent = '';
+      }
+
+      addButton.dataset.id = trigger.dataset.id;
+      addButton.dataset.name = trigger.dataset.name;
+      addButton.dataset.price = trigger.dataset.price;
+      addButton.dataset.image = trigger.dataset.image;
+      addButton.dataset.preorder = trigger.dataset.preorder;
       lightbox.hidden = false;
       closeButton.focus();
       return;

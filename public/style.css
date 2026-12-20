@@ -115,9 +115,9 @@ body {
 .hero {
   position: relative;
   display: grid;
-  grid-template-columns: minmax(0, 1.15fr) minmax(260px, 0.85fr);
-  gap: 28px;
-  min-height: 340px;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 20px;
+  min-height: 280px;
   align-items: center;
   margin-bottom: 34px;
   overflow: hidden;
@@ -145,23 +145,6 @@ body {
   color: #625F59;
   font-size: 1.02rem;
   line-height: 1.9;
-}
-
-.hero-art {
-  position: relative;
-  width: 100%;
-  height: 275px;
-  overflow: hidden;
-  border-radius: 22px;
-  background: #ECE6DC;
-  box-shadow: 0 18px 40px rgba(40, 35, 28, 0.12);
-}
-
-.hero-art img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
 }
 
 .hero-actions { display: flex; gap: 10px; flex-wrap: wrap; }
@@ -323,6 +306,7 @@ body {
 }
 
 .catalog-card {
+  position: relative;
   display: flex;
   min-width: 0;
   flex-direction: column;
@@ -335,38 +319,6 @@ body {
 }
 
 .catalog-card:hover { transform: translateY(-4px); }
-
-.catalog-image-wrap {
-  position: relative;
-  width: 100%;
-  height: 220px;
-  overflow: hidden;
-  border-radius: 16px;
-  background: var(--soft-gray);
-}
-
-.catalog-image-button {
-  display: block;
-  width: 100%;
-  height: 220px;
-  overflow: hidden;
-  padding: 0;
-  border: 0;
-  border-radius: 16px;
-  background: var(--soft-gray);
-  cursor: zoom-in;
-}
-
-.catalog-image {
-  display: block;
-  width: 100%;
-  height: 220px;
-  object-fit: cover;
-  border-radius: 16px;
-  transition: transform 220ms ease;
-}
-
-.catalog-image-button:hover .catalog-image { transform: scale(1.025); }
 
 .catalog-store-badge {
   position: absolute;
@@ -386,14 +338,41 @@ body {
   white-space: nowrap;
 }
 
+.catalog-card > .catalog-store-badge {
+  position: static;
+  align-self: flex-start;
+  max-width: 100%;
+  margin: 14px 14px 0;
+  background: var(--cream);
+  border-color: transparent;
+}
+
 .catalog-content {
   display: flex;
   min-width: 0;
   flex: 1;
   flex-direction: column;
   align-items: stretch;
-  padding: 12px 2px 2px;
+  padding: 10px 14px 14px;
 }
+
+.product-name-button {
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-start;
+  gap: 6px;
+  margin: 0 0 5px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--charcoal);
+  font: 700 1.05rem 'IBM Plex Sans Arabic', sans-serif;
+  text-align: right;
+  cursor: pointer;
+}
+
+.product-name-button:hover { color: #8A641D; }
+.product-name-button span { font-size: 0.86rem; }
 
 .catalog-content h2,
 .catalog-content h3 {
@@ -449,6 +428,16 @@ body {
   font: 700 0.86rem 'IBM Plex Sans Arabic', sans-serif;
   text-decoration: none;
   cursor: pointer;
+}
+
+.catalog-share-button svg {
+  width: 21px;
+  height: 21px;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.7;
 }
 
 .catalog-add-button {
@@ -538,26 +527,75 @@ body {
 
 .product-lightbox-content {
   position: relative;
-  display: grid;
-  max-width: min(1100px, 95vw);
-  max-height: 90vh;
-  place-items: center;
+  display: flex;
+  width: min(560px, 94vw);
+  max-height: 92vh;
+  flex-direction: column;
+  gap: 16px;
+  overflow-y: auto;
+  padding: 22px;
+  border-radius: 22px;
+  background: #FFFFFF;
+  box-shadow: 0 24px 70px rgba(0, 0, 0, 0.25);
 }
 
 .product-lightbox-image {
   display: block;
-  max-width: 100%;
-  max-height: 85vh;
+  width: 100%;
+  max-height: 48vh;
   object-fit: contain;
   border-radius: 16px;
-  background: #FFFFFF;
+  background: var(--soft-gray);
+  filter: contrast(1.06) saturate(1.12) brightness(1.03);
+}
+
+.product-lightbox-details {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.product-lightbox-details .catalog-store-badge {
+  position: static;
+  max-width: 100%;
+  background: var(--cream);
+  border-color: transparent;
+}
+
+.product-lightbox-details h2 {
+  margin: 0;
+  color: var(--charcoal);
+  font-size: 1.35rem;
+}
+
+.product-lightbox-details p {
+  margin: 0;
+  color: var(--muted);
+  line-height: 1.7;
+  white-space: pre-wrap;
+}
+
+.product-lightbox-details .catalog-price {
+  margin: 2px 0;
+}
+
+.product-lightbox-details .catalog-add-button {
+  flex: none;
+  align-self: stretch;
+  width: 100%;
+  min-height: 48px;
+  margin-top: 4px;
+  border-radius: 12px;
+  font: 700 0.95rem 'IBM Plex Sans Arabic', sans-serif;
 }
 
 .product-lightbox-close {
   position: absolute;
   z-index: 1;
-  top: -16px;
-  right: -16px;
+  top: 32px;
+  left: 32px;
+  right: auto;
   display: grid;
   width: 44px;
   height: 44px;
@@ -574,7 +612,6 @@ body {
 @media (max-width: 980px) {
   .top-nav { grid-template-columns: auto minmax(180px, 1fr); }
   .nav-links { grid-column: 1 / -1; justify-content: center; }
-  .hero { grid-template-columns: minmax(0, 1fr) 260px; }
   .featured-stores { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .featured-store:nth-child(4n + 1) { grid-column: span 1; }
   .product-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
@@ -604,15 +641,11 @@ body {
     padding: 24px 18px 18px;
   }
 
-  .hero-art { height: 220px; }
   .home-feature-strip { grid-column: auto; grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .featured-stores { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: 150px; }
   .featured-store { border-radius: 18px; padding: 14px; }
   .product-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
-  .catalog-image-wrap,
-  .catalog-image-button,
-  .catalog-image { height: 220px; }
-  .catalog-content { padding: 10px 1px 2px; }
+  .catalog-content { padding: 10px 12px 12px; }
   .catalog-actions { gap: 6px; }
   .catalog-actions > * { min-height: 44px; }
   .catalog-add-button { padding: 8px 6px; font-size: 0.76rem; }
@@ -621,14 +654,14 @@ body {
   .latest-products-section { margin-bottom: 24px; }
   .panel { padding: 14px; }
   .product-lightbox { padding: 16px; }
-  .product-lightbox-close { top: -12px; right: -8px; }
+  .product-lightbox-close { top: 24px; left: 24px; right: auto; }
 }
 
 @media (max-width: 420px) {
   .feature-pill { font-size: 0.72rem; }
   .featured-stores { grid-template-columns: 1fr 1fr; }
   .featured-store:nth-child(4n + 1) { grid-column: span 2; }
-  .catalog-store-badge { max-width: calc(100% - 14px); font-size: 0.68rem; }
+  .catalog-card > .catalog-store-badge { max-width: calc(100% - 28px); font-size: 0.68rem; }
 }
 
 @media (prefers-reduced-motion: reduce) {
