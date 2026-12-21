@@ -8,13 +8,15 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>المتجر الذكي - منصة الأسر المنتجة والمشاريع المنزلية</title>
   <link rel="stylesheet" href="style.css">
-    <style>
+      <style>
     html { scroll-behavior: smooth; }
-    .top-nav { background: #F6F3EE; padding: 14px 18px; border-radius: 18px; border: 1px solid #E2DDD3; box-shadow: 0 3px 12px rgba(0,0,0,0.03); }
-    .nav-links { display: flex; flex-wrap: wrap; gap: 8px; }
-    .nav-links a { background: #FFFFFF; color: #1E1E1E; padding: 7px 14px; border-radius: 10px; border: 1px solid #DFD9CE; box-shadow: 0 1px 3px rgba(0,0,0,0.04); transition: all 0.2s ease; font-weight: 600; text-decoration: none; }
+    .top-nav { width: 100%; max-width: 100%; box-sizing: border-box; background: #F6F3EE; padding: 12px 16px; border-radius: 24px; border: 1px solid #E2DDD3; box-shadow: 0 3px 12px rgba(0,0,0,0.03); display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .nav-search { flex: 1; min-width: 150px; max-width: 240px; }
+    .nav-links { display: flex; flex-wrap: nowrap; align-items: center; gap: 6px; }
+    .nav-links a { white-space: nowrap; font-size: 13.5px; background: #FFFFFF; color: #1E1E1E; padding: 6px 10px; border-radius: 10px; border: 1px solid #DFD9CE; box-shadow: 0 1px 3px rgba(0,0,0,0.04); transition: all 0.2s ease; font-weight: 600; text-decoration: none; }
     .nav-links a:hover { background: #1E1E1E; color: #FFFFFF !important; border-color: #1E1E1E; transform: translateY(-1px); }
     .nav-links a[href="index.html"] { background: #EFE8DC; border-color: #C59B6D; color: #1E1E1E; }
+    @media (max-width: 960px) { .top-nav { flex-wrap: wrap; } .nav-links { flex-wrap: wrap; } }
     #stars button { border: 0; background: transparent; color: #CFCAC1; font-size: 26px; cursor: pointer; }
     .muted { color: var(--muted); }
   </style>
