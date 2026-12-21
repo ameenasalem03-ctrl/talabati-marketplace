@@ -442,6 +442,7 @@ body {
 }
 
 .catalog-add-button {
+  display: none;
   flex: 1;
   padding: 8px 12px;
   background: var(--charcoal);
