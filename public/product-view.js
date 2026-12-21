@@ -40,11 +40,13 @@
         contact.textContent = '';
       }
 
-      addButton.dataset.id = trigger.dataset.id;
-      addButton.dataset.name = trigger.dataset.name;
-      addButton.dataset.price = trigger.dataset.price;
-      addButton.dataset.image = trigger.dataset.image;
-      addButton.dataset.preorder = trigger.dataset.preorder;
+      if (addButton) {
+        addButton.dataset.id = trigger.dataset.id;
+        addButton.dataset.name = trigger.dataset.name;
+        addButton.dataset.price = trigger.dataset.price;
+        addButton.dataset.image = trigger.dataset.image;
+        addButton.dataset.preorder = trigger.dataset.preorder;
+      }
       lightbox.hidden = false;
       closeButton.focus();
       return;
