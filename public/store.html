@@ -8,7 +8,15 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>متجر البائع</title>
   <link rel="stylesheet" href="style.css">
-     <style>
+      <style>
+    html { scroll-behavior: smooth; }
+    .top-nav { width: 100%; max-width: var(--max, 1120px); margin: 0 auto 20px auto; box-sizing: border-box; background: #F6F3EE; padding: 12px 18px; border-radius: 24px; border: 1px solid #E2DDD3; box-shadow: 0 3px 12px rgba(0,0,0,0.03); display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .nav-brand { background: #FFFFFF; color: #1E1E1E; padding: 6px 14px; border-radius: 10px; border: 1px solid #DFD9CE; box-shadow: 0 1px 3px rgba(0,0,0,0.04); font-weight: 800; text-decoration: none; white-space: nowrap; }
+    .nav-search { flex: 1; min-width: 150px; max-width: 240px; background: #FFFFFF; border-radius: 10px; border: 1px solid #DFD9CE; box-shadow: 0 1px 3px rgba(0,0,0,0.04); padding: 2px 10px; }
+    .nav-links { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+    .nav-links a { white-space: nowrap; font-size: 13.5px; background: #FFFFFF; color: #1E1E1E; padding: 6px 10px; border-radius: 10px; border: 1px solid #DFD9CE; box-shadow: 0 1px 3px rgba(0,0,0,0.04); transition: all 0.2s ease; font-weight: 600; text-decoration: none; }
+    .nav-links a:hover { background: #1E1E1E; color: #FFFFFF !important; border-color: #1E1E1E; transform: translateY(-1px); }
+    @media (max-width: 960px) { .top-nav { flex-wrap: wrap; } .nav-links { flex-wrap: wrap; } }
     .hero, .store-hero, .store-header { text-align: center !important; display: flex; flex-direction: column; align-items: center; }
     .catalog-grid, #store-products { display: grid !important; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)) !important; gap: 14px !important; max-width: 100% !important; margin: 20px 0 !important; }
     .catalog-card, .product-card { background: #FFFFFF !important; border: 1px solid #E2DDD3 !important; box-shadow: 0 3px 10px rgba(0,0,0,0.04) !important; padding: 14px 18px !important; border-radius: 14px !important; font-size: 15px !important; font-weight: 700 !important; display: flex !important; align-items: center !important; justify-content: space-between !important; transition: all 0.2s ease !important; cursor: pointer !important; }
