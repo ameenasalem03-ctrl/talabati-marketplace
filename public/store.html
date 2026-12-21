@@ -8,10 +8,13 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>متجر البائع</title>
   <link rel="stylesheet" href="style.css">
-    <style>
+     <style>
     .hero, .store-hero, .store-header { text-align: center !important; display: flex; flex-direction: column; align-items: center; }
-    .catalog-grid, #store-products { max-width: 320px; margin: 0 0 0 auto; gap: 8px; }
-    .catalog-card, .product-card { padding: 10px 16px; border-radius: 10px; font-size: 14.5px; }
+    .catalog-grid, #store-products { display: grid !important; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)) !important; gap: 14px !important; max-width: 100% !important; margin: 20px 0 !important; }
+    .catalog-card, .product-card { background: #FFFFFF !important; border: 1px solid #E2DDD3 !important; box-shadow: 0 3px 10px rgba(0,0,0,0.04) !important; padding: 14px 18px !important; border-radius: 14px !important; font-size: 15px !important; font-weight: 700 !important; display: flex !important; align-items: center !important; justify-content: space-between !important; transition: all 0.2s ease !important; cursor: pointer !important; }
+    .catalog-card::after, .product-card::after { content: "←"; color: #C59B6D; font-size: 16px; transition: transform 0.2s ease; }
+    .catalog-card:hover, .product-card:hover { background: #1E1E1E !important; color: #FFFFFF !important; border-color: #1E1E1E !important; transform: translateY(-2px); }
+    .catalog-card:hover::after, .product-card:hover::after { color: #E5A93C; transform: translateX(-4px); }
   </style>
 </head>
 <body>
