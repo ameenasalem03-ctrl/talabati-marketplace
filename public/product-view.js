@@ -123,3 +123,25 @@
     if (!lightbox.hidden) close();
   });
 })();
+/* إشعار منبثق أنيق عند الضغط على أضف للسلة */
+document.addEventListener('click', function (e) {
+  const btn = e.target.closest('[data-add-cart], .catalog-add-button');
+  if (!btn) return;
+  let toast = document.getElementById('cart-toast-alert');
+  if (!toast) {
+    toast = document.createElement('div');
+    toast.id = 'cart-toast-alert';
+    toast.style.cssText = 'position:fixed;bottom:28px;left:50%;transform:translateX(-50%) translateY(20px);background:#1E1E1E;color:#FFFFFF;padding:12px 24px;border-radius:14px;font-weight:700;font-size:15px;box-shadow:0 8px 24px rgba(0,0,0,0.2);z-index:99999;opacity:0;transition:all 0.3s ease;border:1px solid #C59B6D;display:flex;align-items:center;gap:8px;';
+    document.body.appendChild(toast);
+  }
+  toast.innerHTML = '<span style="color:#E5A93C;font-size:18px;">✓</span><span>تمت الإضافة إلى السلة بنجاح</span>';
+  requestAnimationFrame(() => {
+    toast.style.opacity = '1';
+    toast.style.transform = 'translateX(-50%) translateY(0)';
+  });
+  clearTimeout(window._cartToastTimer);
+  window._cartToastTimer = setTimeout(() => {
+    toast.style.opacity = '0';
+    toast.style.transform = 'translateX(-50%) translateY(20px)';
+  }, 2400);
+});
