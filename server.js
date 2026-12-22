@@ -162,25 +162,9 @@ app.post('/api/auth/register', authLimiter, async (req, res) => {
             return res.status(400).json({ error: 'أدخل الاسم والبريد وكلمة مرور من 8 أحرف على الأقل' });
         }
 
-        let extraData = {};
-        if (role === 'vendor') {
-            const vendorCount = await prisma.user.count({ where: { role: 'vendor' } });
-            if (vendorCount >= 10) {
-                return res.status(403).json({
-                    error: 'عذراً، اكتملت المقاعد العشرة المجانية لعرض الإطلاق! لفتح متجرك وتفعيل الاشتراك الشهري، يرجى التواصل مع إدارة المتجر الذكي.'
-                });
-            }
-            const threeMonthsLater = new Date();
-            threeMonthsLater.setMonth(threeMonthsLater.getMonth() + 3);
-            extraData = {
-                subscriptionStatus: 'active',
-                subscriptionEnd: threeMonthsLater
-            };
-        }
-
         const passwordHash = await hashPassword(password);
         const user = await prisma.user.create({
-            data: { name, email: normalizedEmail, passwordHash, role, ...extraData }
+            data: { name, email: normalizedEmail, passwordHash, role }
         });
         res.status(201).json({ id: user.id, name: user.name, email: user.email, role: user.role });
     } catch (error) {
