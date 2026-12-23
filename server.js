@@ -174,7 +174,6 @@ app.post('/api/auth/register', authLimiter, async (req, res) => {
     }
 });
 
-});
 
 app.post('/api/auth/login', authLimiter, async (req, res) => {
     try {
