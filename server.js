@@ -161,6 +161,9 @@ app.post('/api/auth/register', authLimiter, async (req, res) => {
             !normalizedEmail || password.length < 8 || password.length > 200 || !['buyer', 'vendor'].includes(role)) {
             return res.status(400).json({ error: 'أدخل الاسم والبريد وكلمة مرور من 8 أحرف على الأقل' });
         }
+        if (role === 'vendor' && await prisma.user.count({ where: { role: 'vendor' } }) >= 10) {
+            return res.status(403).json({ error: 'عذراً، اكتملت المقاعد العشرة المجانية لعرض الإطلاق! للتسجيل وتفعيل الاشتراك يرجى التواصل مع الإدارة.' });
+        }
 
         const passwordHash = await hashPassword(password);
         const user = await prisma.user.create({
