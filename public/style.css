@@ -753,49 +753,54 @@ html { scroll-behavior: smooth; }
 .nav-links a { white-space: nowrap; font-size: 13.5px; background: #FFFFFF; color: #1E1E1E; padding: 6px 10px; border-radius: 10px; border: 1px solid #DFD9CE; box-shadow: 0 1px 3px rgba(0,0,0,0.04); transition: all 0.2s ease; font-weight: 600; text-decoration: none; }
 .nav-links a:hover { background: #1E1E1E; color: #FFFFFF !important; border-color: #1E1E1E; transform: translateY(-1px); }
 @media (max-width: 960px) { .top-nav { flex-wrap: wrap; } .nav-links { flex-wrap: wrap; } }
-/* تجميل وتوحيد جميع صفحات التطبيق بهوية المتجر الذكي */
+/* تجميل وتوحيد جميع صفحات التطبيق بالأسماء الحقيقية */
 body { background: #FAF8F5 !important; color: #1E1E1E !important; }
-main { max-width: var(--max, 1120px) !important; margin: 0 auto !important; padding: 10px 16px 40px !important; }
-main > h1, main > h2, .page-header h1 { text-align: center !important; font-size: 26px !important; font-weight: 800 !important; color: #1E1E1E !important; margin: 12px auto 8px !important; }
-main > p, .page-header p { text-align: center !important; color: #5E5A54 !important; margin: 0 auto 20px !important; max-width: 640px !important; }
+.site-shell { max-width: 1120px !important; margin: 0 auto !important; padding: 16px !important; }
 
-/* صناديق البحث والفلاتر والسلة والنماذج */
-.filters, .toolbar, .search-bar, .cart-box, .checkout-box, .order-card, .panel, .card, form {
+/* توسيط وتجميل الإطار العلوي في كل الصفحات */
+.hero {
+  background: #F6F3EE !important;
+  border: 1px solid #E2DDD3 !important;
+  border-radius: 24px !important;
+  padding: 28px 20px !important;
+  text-align: center !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.03) !important;
+  margin-bottom: 24px !important;
+}
+.hero h1 { font-size: 28px !important; font-weight: 800 !important; color: #1E1E1E !important; margin-bottom: 8px !important; }
+.hero p { color: #5E5A54 !important; font-size: 15px !important; margin: 0 !important; }
+
+/* الأقسام والبطاقات في جميع الصفحات */
+.latest-products-section, section, .cart-section, .orders-section {
   background: #FFFFFF !important;
   border: 1px solid #E2DDD3 !important;
-  border-radius: 18px !important;
-  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.04) !important;
-  padding: 18px !important;
+  border-radius: 22px !important;
+  padding: 22px !important;
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.04) !important;
+  margin-bottom: 20px !important;
 }
+.section-heading h2 { text-align: center !important; font-size: 22px !important; font-weight: 800 !important; color: #1E1E1E !important; margin-bottom: 16px !important; }
 
-/* بطاقات المنتجات في صفحة تصفح المنتجات */
-.products-grid .product-card, .grid .card {
-  background: #FFFFFF !important;
-  border: 1px solid #E2DDD3 !important;
-  border-radius: 18px !important;
-  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.04) !important;
-  transition: transform 0.2s ease, box-shadow 0.2s ease !important;
-}
-.products-grid .product-card:hover, .grid .card:hover {
-  transform: translateY(-3px) !important;
-  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.08) !important;
-  border-color: #C59B6D !important;
-}
-
-/* الحقول والأزرار في جميع الصفحات */
-input, select, textarea {
+/* بطاقات المتاجر والمنتجات */
+.featured-stores > *, .store-card, .product-card, .catalog-card, .order-item, .cart-item {
   background: #FAF8F5 !important;
-  border: 1px solid #DFD9CE !important;
-  border-radius: 12px !important;
-  padding: 10px 14px !important;
-  transition: border-color 0.2s ease !important;
+  border: 1px solid #E2DDD3 !important;
+  border-radius: 16px !important;
+  padding: 16px !important;
+  transition: all 0.2s ease !important;
 }
-input:focus, select:focus, textarea:focus {
-  outline: none !important;
-  border-color: #C59B6D !important;
+.featured-stores > *:hover, .store-card:hover, .product-card:hover {
   background: #FFFFFF !important;
+  border-color: #C59B6D !important;
+  transform: translateY(-2px) !important;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.06) !important;
 }
-button, .btn, .submit {
+
+/* الأزرار والحقول الموحدة */
+button, .btn, input[type="submit"] {
   background: #1E1E1E !important;
   color: #FFFFFF !important;
   border: 1px solid #1E1E1E !important;
@@ -805,9 +810,13 @@ button, .btn, .submit {
   cursor: pointer !important;
   transition: all 0.2s ease !important;
 }
-button:hover, .btn:hover, .submit:hover {
+button:hover, .btn:hover {
   background: #C59B6D !important;
   border-color: #C59B6D !important;
-  color: #FFFFFF !important;
-  transform: translateY(-1px) !important;
+}
+input, select, textarea {
+  background: #FAF8F5 !important;
+  border: 1px solid #DFD9CE !important;
+  border-radius: 12px !important;
+  padding: 10px 14px !important;
 }
