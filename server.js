@@ -149,7 +149,7 @@ app.use(async (req, res, next) => {
     next();
 });
 // مهم: نخدم مجلد public فقط بدل جذر المشروع، حتى لا نكشف .env و server.js و dev.db و schema.prisma
-app.use(express.static(path.join(__dirname, 'public')));
+app.use(express.static(path.join(__dirname, 'public'), { etag: false, maxAge: 0, setHeaders: (res) => res.set('Cache-Control', 'no-store') }));
 
 app.post('/api/auth/register', authLimiter, async (req, res) => {
     try {
