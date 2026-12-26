@@ -820,3 +820,13 @@ input, select, textarea {
   border-radius: 12px !important;
   padding: 10px 14px !important;
 }
+/* تحويل جميع الأزرار في كل الصفحات إلى اللون الذهبي الدافئ */
+button, .btn, .submit, .login, .tabs button.active {
+  background: #C59B6D !important;
+  border-color: #C59B6D !important;
+  color: #FFFFFF !important;
+}
+button:hover, .btn:hover, .submit:hover, .login:hover {
+  background: #B38759 !important;
+  border-color: #B38759 !important;
+}
