@@ -858,6 +858,6 @@ button, .btn, .submit, .login, .primary, .hero a:first-of-type {
   color: #FFFFFF !important;
 }
 button:hover, .btn:hover, .submit:hover, .login:hover, .primary:hover, .hero a:first-of-type:hover {
-  background: #17543E !important;
-  border-color: #17543E !important;
+  background: #435C2F!important;
+  border-color: #435C2F !important;
 }
