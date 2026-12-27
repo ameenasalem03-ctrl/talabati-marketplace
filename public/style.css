@@ -772,7 +772,15 @@ body { background: #FAF8F5 !important; color: #1E1E1E !important; }
 }
 .hero h1 { font-size: 28px !important; font-weight: 800 !important; color: #1E1E1E !important; margin-bottom: 8px !important; }
 .hero p { color: #5E5A54 !important; font-size: 15px !important; margin: 0 !important; }
-
+/* إزالة الفراغ الأبيض الجانبي وجعل صورة المنتج تملأ الإطار بالكامل */
+.modal img, .dialog img, .product-modal img, [role="dialog"] img {
+  width: 100% !important;
+  height: 100% !important;
+  max-width: 100% !important;
+  object-fit: cover !important;
+  display: block !important;
+  margin: 0 !important;
+}
 /* الأقسام والبطاقات في جميع الصفحات */
 .latest-products-section, section, .cart-section, .orders-section {
   background: #FFFFFF !important;
