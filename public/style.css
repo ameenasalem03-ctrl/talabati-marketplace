@@ -830,3 +830,13 @@ button:hover, .btn:hover, .submit:hover, .login:hover {
   background: #B38759 !important;
   border-color: #B38759 !important;
 }
+/* تحويل زر تصفح المتاجر وجميع الأزرار السوداء إلى اللون الذهبي الدافئ */
+button, .btn, .submit, .login, .primary, .hero a:first-of-type {
+  background: #C59B6D !important;
+  border-color: #C59B6D !important;
+  color: #FFFFFF !important;
+}
+button:hover, .btn:hover, .submit:hover, .login:hover, .primary:hover, .hero a:first-of-type:hover {
+  background: #B38759 !important;
+  border-color: #B38759 !important;
+}
