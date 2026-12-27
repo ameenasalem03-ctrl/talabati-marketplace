@@ -840,3 +840,13 @@ button:hover, .btn:hover, .submit:hover, .login:hover, .primary:hover, .hero a:f
   background: #B38759 !important;
   border-color: #B38759 !important;
 }
+/* توحيد جميع الأزرار باللون الأخضر الزمردي الراقي */
+button, .btn, .submit, .login, .primary, .hero a:first-of-type {
+  background: #1F6E52 !important;
+  border-color: #1F6E52 !important;
+  color: #FFFFFF !important;
+}
+button:hover, .btn:hover, .submit:hover, .login:hover, .primary:hover, .hero a:first-of-type:hover {
+  background: #17543E !important;
+  border-color: #17543E !important;
+}
