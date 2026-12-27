@@ -812,6 +812,17 @@ button, .btn, input[type="submit"] {
 }
 button:hover, .btn:hover {
   background: #C59B6D !important;
+  /* توحيد جميع الأزرار بالأخضر الزيتوني الهادئ المطابق للوحة البائع */
+button, .btn, .submit, .login, .primary, .hero a:first-of-type {
+  background: #54733B !important;
+  border-color: #54733B !important;
+  color: #FFFFFF !important;
+}
+button:hover, .btn:hover, .submit:hover, .login:hover, .primary:hover, .hero a:first-of-type:hover {
+  background: #435C2F !important;
+  border-color: #435C2F !important;
+}
+
   border-color: #C59B6D !important;
 }
 input, select, textarea {
