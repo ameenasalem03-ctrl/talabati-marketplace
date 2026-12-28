@@ -396,7 +396,8 @@ app.post('/api/products', requireAuth(['vendor', 'admin']), async (req, res) => 
             data: {
                 name: trimmedName,
                 price: numericPrice,
-                stock: numericStock,
+                stock: numericStock,      
+                  images: Array.isArray(req.body.images) ? JSON.stringify(req.body.images) : (req.body.images || null),
                 imageUrl: imageUrl?.trim() || null,
                 description: description?.trim() || null,
                 requiresPreorder: req.body.requiresPreorder === true,
