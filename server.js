@@ -407,8 +407,6 @@ app.post('/api/products', requireAuth(['vendor', 'admin']), async (req, res) => 
         });
         res.status(201).json(product);
     } catch (error) {
-                     images: Array.isArray(req.body.images) ? JSON.stringify(req.body.images) : (req.body.images || null),
-
         console.error(error);
         res.status(500).json({ error: 'حدث خطأ أثناء إضافة المنتج' });
     }
