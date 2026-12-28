@@ -145,3 +145,54 @@ document.addEventListener('click', function (e) {
     toast.style.transform = 'translateX(-50%) translateY(20px)';
   }, 2400);
 });
+/* دعم عرض عدة صور لنفس المنتج مع أسهم التنقل والصور المصغرة */
+(function () {
+  let allProductsCache = null;
+  async function getProductImages(id) {
+    try {
+      if (!allProductsCache) {
+        const res = await fetch('/api/products');
+        const data = await res.json();
+        allProductsCache = Array.isArray(data) ? data : (data.products || []);
+      }
+      const item = allProductsCache.find(p => String(p.id) === String(id));
+      if (!item) return [];
+      const extra = item.images ? (typeof item.images === 'string' ? JSON.parse(item.images) : item.images) : [];
+      return [item.imageUrl, ...(Array.isArray(extra) ? extra : [])].filter((v, i, a) => v && a.indexOf(v) === i);
+    } catch { return []; }
+  }
+
+  document.addEventListener('click', async (e) => {
+    const trigger = e.target.closest('[data-product-modal]');
+    if (!trigger) return;
+    const id = trigger.dataset.id || JSON.parse(trigger.dataset.productModal || '{}').id;
+    const imgs = await getProductImages(id);
+    const box = document.getElementById('product-lightbox');
+    if (!box || imgs.length <= 1) return;
+
+    const mainImg = box.querySelector('img');
+    if (!mainImg) return;
+    let idx = 0;
+
+    let gallery = box.querySelector('.multi-img-bar');
+    if (!gallery) {
+      gallery = document.createElement('div');
+      gallery.className = 'multi-img-bar';
+      gallery.style.cssText = 'display:flex;gap:8px;justify-content:center;align-items:center;margin:10px 0;flex-wrap:wrap;';
+      mainImg.parentElement.insertAdjacentElement('afterend', gallery);
+    }
+
+    const render = () => {
+      mainImg.src = imgs[idx];
+      gallery.innerHTML = `
+        <button type="button" class="g-prev" style="padding:4px 10px;border-radius:8px;cursor:pointer;">‹</button>
+        ${imgs.map((src, i) => `<img src="${src}" data-i="${i}" style="width:48px;height:48px;object-fit:cover;border-radius:8px;cursor:pointer;border:2px solid ${i === idx ? '#54733B' : '#E2DDD3'};">`).join('')}
+        <button type="button" class="g-next" style="padding:4px 10px;border-radius:8px;cursor:pointer;">›</button>
+      `;
+      gallery.querySelector('.g-prev').onclick = () => { idx = (idx - 1 + imgs.length) % imgs.length; render(); };
+      gallery.querySelector('.g-next').onclick = () => { idx = (idx + 1) % imgs.length; render(); };
+      gallery.querySelectorAll('img').forEach(el => { el.onclick = () => { idx = Number(el.dataset.i); render(); }; });
+    };
+    render();
+  });
+})();
