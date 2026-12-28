@@ -53,5 +53,20 @@ $('edit-form').addEventListener('submit',async event=>{event.preventDefault();co
 async function loadPayments(){try{const list=await json('/api/admin/payments'),pending=list.filter(payment=>payment.status==='pending');$('payments-list').innerHTML=pending.length?pending.map(payment=>`<div class="record"><b>${esc(payment.storeName)}</b> — ${esc(payment.plan)} — ${Number(payment.amount)/1000} د.ب<br>المرجع: ${esc(payment.reference||'—')}</div>`).join(''):'<p>لا توجد إيصالات معلّقة.</p>'}catch(error){$('payments-list').textContent=error.message}}
 async function loadBank(){try{const bank=await json('/api/settings/payment');$('iban').value=bank.iban||'';$('beneficiary').value=bank.beneficiary||'';$('bankNote').value=bank.note||''}catch(error){$('bank-message').textContent=error.message}}
 $('bank-form').addEventListener('submit',async event=>{event.preventDefault();try{await json('/api/settings/payment',jsonOptions('PUT',{iban:$('iban').value,beneficiary:$('beneficiary').value,note:$('bankNote').value}));$('bank-message').textContent='تم حفظ بيانات التحويل'}catch(error){$('bank-message').textContent=error.message}});
-init();
+const origFetch = window.fetch;
+window.fetch = async (url, opts) => {
+  if (url === '/api/products' && opts?.method === 'POST' && opts?.body) {
+    const files = Array.from($('#imageFile')?.files || []);
+    if (files.length > 0) {
+      const dataUrls = await Promise.all(files.map(f => asData(f)));
+      const bodyObj = JSON.parse(opts.body);
+      bodyObj.imageUrl = dataUrls[0];
+      bodyObj.images = dataUrls;
+      opts.body = JSON.stringify(bodyObj);
+    }
+  }
+  return origFetch(url, opts);
+};
+
+  init();
 </script></body></html>
