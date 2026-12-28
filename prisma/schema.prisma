@@ -80,13 +80,13 @@ model Product {
   price            Float
   stock            Int         @default(0)
   imageUrl         String?
+  images      String?
   description      String?
   requiresPreorder Boolean     @default(false)
   storeId          Int
   store            Store       @relation(fields: [storeId], references: [id], onDelete: Cascade)
   orderItems       OrderItem[]
   createdAt        DateTime    @default(now())
-
   @@index([storeId])
 }
 
